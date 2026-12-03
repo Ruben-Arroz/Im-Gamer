@@ -64,7 +64,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $convite['remetente_id'] ?>"><?= htmlspecialchars($convite['remetente']) ?></a>
                         <span>convidou-te para jogar</span>
                         <?php if ($convite['jogo']): ?>
-                            <a href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $convite['jogo_id'] ?>"><?= htmlspecialchars($convite['jogo']) ?></a>
+                            <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $convite['jogo_id'] ?>"><?= htmlspecialchars($convite['jogo']) ?></a>
                         <?php endif; ?>
                         <span class="texto-dim"><?= (new DateTime($convite['data_criacao']))->format('d/m/Y H:i') ?></span>
 

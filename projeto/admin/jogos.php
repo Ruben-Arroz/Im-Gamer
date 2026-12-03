@@ -79,7 +79,7 @@ require_once __DIR__ . '/../includes/header.php';
 
                 <div class="admin-dados">
                     <span>
-                        <a href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $jogo['id'] ?>"><?= htmlspecialchars($jogo['nome']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $jogo['id'] ?>"><?= htmlspecialchars($jogo['nome']) ?></a>
                         <span class="texto-dim">id <?= $jogo['id'] ?><?= $jogo['data_lancamento'] ? ' · ' . substr($jogo['data_lancamento'], 0, 4) : '' ?></span>
                     </span>
                     <span class="texto-dim">

@@ -30,8 +30,8 @@ if (Auth::autenticado()) {
 <header class="site-header">
     <a href="<?= BASE_URL ?>/projeto/index.php" class="logo">I'm Gamer</a>
     <nav>
-        <a href="<?= BASE_URL ?>/projeto/jogos/catalogo.php">Catálogo</a>
-        <a href="<?= BASE_URL ?>/projeto/jogos/lancamentos.php">Lançamentos</a>
+        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/catalogo">Catálogo</a>
+        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/lancamentos">Lançamentos</a>
         <a href="<?= BASE_URL ?>/projeto/lfg/anuncios.php">LFG</a>
         <a href="<?= BASE_URL ?>/projeto/jogadores/procurar.php">
             Jogadores

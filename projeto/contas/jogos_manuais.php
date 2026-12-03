@@ -86,7 +86,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endif; ?>
 
                     <div class="conta-dados">
-                        <a href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= (int) $jogo['jogo_id'] ?>"><?= htmlspecialchars($jogo['nome']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= (int) $jogo['jogo_id'] ?>"><?= htmlspecialchars($jogo['nome']) ?></a>
                         <span class="texto-dim">
                             <?= $jogo['minutos_jogados'] !== null ? formatarHoras($jogo['minutos_jogados']) : 'Sem horas' ?>
                         </span>

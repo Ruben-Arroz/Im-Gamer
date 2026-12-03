@@ -120,7 +120,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php foreach ($maisJogados as $jogo): ?>
                         <div class="barra-linha">
                             <?php if ($jogo['jogo_id']): ?>
-                                <a class="barra-nome" href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $jogo['jogo_id'] ?>"><?= htmlspecialchars($jogo['nome']) ?></a>
+                                <a class="barra-nome" href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $jogo['jogo_id'] ?>"><?= htmlspecialchars($jogo['nome']) ?></a>
                             <?php else: ?>
                                 <span class="barra-nome"><?= htmlspecialchars($jogo['nome']) ?></span>
                             <?php endif; ?>

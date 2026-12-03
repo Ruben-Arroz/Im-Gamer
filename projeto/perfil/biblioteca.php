@@ -203,7 +203,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php foreach ($resultado['jogos'] as $jogo): ?>
                         <!-- abre a página do jogo, se o jogo não estiver na tabela Jogos abre a loja -->
                         <?php if ($jogo['jogo_id']): ?>
-                            <a class="cartao-jogo" href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $jogo['jogo_id'] ?>">
+                            <a class="cartao-jogo" href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $jogo['jogo_id'] ?>">
                         <?php else: ?>
                             <?php $link = Biblioteca::linkLoja($jogo); ?>
                             <a class="cartao-jogo" <?= $link ? 'href="' . htmlspecialchars($link) . '" target="_blank" rel="noopener"' : '' ?>>

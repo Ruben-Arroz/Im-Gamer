@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 // esta página também abre a quem não tem sessão, só vê. 0 quer dizer que não entrou
 $utilizadorId = Auth::autenticado() ? (int) $_SESSION['utilizador_id'] : 0;
@@ -20,7 +23,7 @@ if ($idJogo !== null) {
     $id = Jogo::procurar(0, $slug, $steam, $nome);
 
     if ($id) {
-        irPara('jogos/jogo.php?id=' . $id);
+        irPara('index.php?p=jogos/jogo&id=' . $id);
     }
 
     $procurar = $slug !== '' || $nome !== '';
@@ -53,7 +56,7 @@ if ($jogo && $utilizadorId && $_SERVER['REQUEST_METHOD'] === 'POST') {
     // recarrega a página para o formulário não ser enviado outra vez ao fazer F5
     if (!$erro) {
         $ancora = str_contains($acao, 'avalia') ? '#avaliacoes' : '';
-        irPara('jogos/jogo.php?id=' . $jogo['id'] . $ancora);
+        irPara('index.php?p=jogos/jogo&id=' . $jogo['id'] . $ancora);
     }
 }
 
@@ -100,7 +103,6 @@ if (!$jogo && !$procurar) {
 }
 
 $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <?php if (!$jogo && $procurar): ?>
@@ -114,7 +116,7 @@ require_once __DIR__ . '/../includes/header.php';
         data-base="<?= BASE_URL ?>">
         <p class="texto-dim" id="procurar-estado">A procurar o jogo...</p>
     </section>
-    <script src="<?= BASE_URL ?>/projeto/assets/js/jogo_rawg.js?v=3"></script>
+    <script src="<?= BASE_URL ?>/projeto/assets/js/jogo_rawg.js?v=4"></script>
 
 <?php elseif (!$jogo): ?>
     <section class="jogo">
@@ -358,9 +360,7 @@ require_once __DIR__ . '/../includes/header.php';
         </p>
     </section>
 
-    <script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=6"></script>
+    <script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=7"></script>
     <script src="<?= BASE_URL ?>/projeto/assets/js/jogo.js?v=3"></script>
     <script src="<?= BASE_URL ?>/projeto/assets/js/galeria.js?v=3"></script>
 <?php endif; ?>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

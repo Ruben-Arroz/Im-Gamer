@@ -137,7 +137,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="fila-jogos">
                 <?php foreach ($maisJogados as $jogo): ?>
-                    <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/jogos/jogo.php?id=' . $jogo['jogo_id'] . '"' : '' ?>>
+                    <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/index.php?p=jogos/jogo&amp;id=' . $jogo['jogo_id'] . '"' : '' ?>>
                         <img src="<?= htmlspecialchars($jogo['imagem']) ?>" alt="" loading="lazy">
                         <p><?= htmlspecialchars($jogo['nome']) ?></p>
                         <span><?= formatarHoras($jogo['minutos_jogados']) ?></span>
@@ -268,7 +268,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                         <div class="fila-jogos">
                             <?php foreach ($jogosConta as $jogo): ?>
-                                <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/jogos/jogo.php?id=' . $jogo['jogo_id'] . '"' : '' ?>>
+                                <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/index.php?p=jogos/jogo&amp;id=' . $jogo['jogo_id'] . '"' : '' ?>>
                                     <img src="<?= htmlspecialchars($jogo['imagem']) ?>" alt="" loading="lazy">
                                     <p><?= htmlspecialchars($jogo['nome']) ?></p>
                                     <span><?= formatarHoras($jogo['minutos_jogados']) ?></span>
@@ -284,7 +284,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                         <div class="fila-jogos">
                             <?php foreach ($jogosPorData as $jogo): ?>
-                                <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/jogos/jogo.php?id=' . $jogo['jogo_id'] . '"' : '' ?>>
+                                <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/index.php?p=jogos/jogo&amp;id=' . $jogo['jogo_id'] . '"' : '' ?>>
                                     <?php if ($jogo['imagem']): ?>
                                         <img src="<?= htmlspecialchars($jogo['imagem']) ?>" alt="" loading="lazy">
                                     <?php endif; ?>
@@ -305,7 +305,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <p class="subtitulo">Jogados nas últimas 2 semanas</p>
                         <div class="fila-jogos">
                             <?php foreach ($recentes as $jogo): ?>
-                                <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/jogos/jogo.php?id=' . $jogo['jogo_id'] . '"' : '' ?>>
+                                <a class="mini-jogo" <?= $jogo['jogo_id'] ? 'href="' . BASE_URL . '/projeto/index.php?p=jogos/jogo&amp;id=' . $jogo['jogo_id'] . '"' : '' ?>>
                                     <img src="<?= htmlspecialchars($jogo['imagem']) ?>" alt="" loading="lazy">
                                     <p><?= htmlspecialchars($jogo['nome']) ?></p>
                                     <span><?= formatarHoras($jogo['minutos_2_semanas']) ?></span>

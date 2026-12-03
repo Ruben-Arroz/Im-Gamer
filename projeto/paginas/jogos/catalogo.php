@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 // os preços da cheapshark vêm em dólares, por isso converte-se para a moeda de quem está a ver
 $conversao = Catalogo::conversaoDolar($_SESSION['moeda'] ?? 'EUR');
@@ -10,7 +13,6 @@ $tipoLoja = filter_input(INPUT_GET, 'tipo', FILTER_UNSAFE_RAW) ?? 'todas';
 $ordem = escolhaGet('ordem', Catalogo::ORDENS, 'Deal Rating');
 
 $tituloPagina = 'Catálogo';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="catalogo pagina-larga" id="catalogo"
@@ -32,6 +34,8 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="biblioteca-corpo">
         <aside id="filtros" class="filtros-biblioteca">
             <form method="get" id="form-catalogo">
+                <!-- senão o formulário perdia a página -->
+                <input type="hidden" name="p" value="jogos/catalogo">
                 <div class="filtro-grupo">
                     <label for="q" class="filtro-titulo">Pesquisar</label>
                     <input type="text" id="q" name="q" value="<?= htmlspecialchars($_GET['q'] ?? '') ?>" placeholder="Nome do jogo">
@@ -96,7 +100,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <button type="submit">Aplicar filtros</button>
-                <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/jogos/catalogo.php">Limpar filtros</a>
+                <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/index.php?p=jogos/catalogo">Limpar filtros</a>
             </form>
         </aside>
 
@@ -110,7 +114,5 @@ require_once __DIR__ . '/../includes/header.php';
 </section>
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/biblioteca.js?v=1"></script>
-<script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=6"></script>
+<script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=7"></script>
 <script src="<?= BASE_URL ?>/projeto/assets/js/catalogo.js?v=3"></script>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

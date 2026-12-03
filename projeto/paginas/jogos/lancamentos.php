@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 $aba = (filter_input(INPUT_GET, 'aba', FILTER_UNSAFE_RAW) ?? '') === 'breve' ? 'breve' : 'recentes';
 $periodo = (int) filter_input(INPUT_GET, 'periodo', FILTER_VALIDATE_INT);
@@ -11,7 +14,6 @@ $plataformasEscolhidas = array_map('intval', (filter_input(INPUT_GET, 'plataform
 $generosEscolhidos = array_map('intval', (filter_input(INPUT_GET, 'genero', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY) ?: []));
 
 $tituloPagina = 'Lançamentos';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- a chave da rawg tem de ir para o browser porque é ele que faz os pedidos -->
@@ -29,13 +31,14 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 
     <nav class="abas">
-        <a href="?aba=recentes" class="<?= $aba === 'recentes' ? 'ativo' : '' ?>">Acabados de sair</a>
-        <a href="?aba=breve" class="<?= $aba === 'breve' ? 'ativo' : '' ?>">Em breve</a>
+        <a href="?p=jogos/lancamentos&amp;aba=recentes" class="<?= $aba === 'recentes' ? 'ativo' : '' ?>">Acabados de sair</a>
+        <a href="?p=jogos/lancamentos&amp;aba=breve" class="<?= $aba === 'breve' ? 'ativo' : '' ?>">Em breve</a>
     </nav>
 
     <div class="biblioteca-corpo">
         <aside id="filtros" class="filtros-biblioteca">
             <form method="get">
+                <input type="hidden" name="p" value="jogos/lancamentos">
                 <input type="hidden" name="aba" value="<?= $aba ?>">
 
                 <div class="filtro-grupo">
@@ -82,7 +85,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <button type="submit">Aplicar filtros</button>
-                <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/jogos/lancamentos.php?aba=<?= $aba ?>">Limpar filtros</a>
+                <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/index.php?p=jogos/lancamentos&amp;aba=<?= $aba ?>">Limpar filtros</a>
             </form>
         </aside>
 
@@ -96,7 +99,5 @@ require_once __DIR__ . '/../includes/header.php';
 </section>
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/biblioteca.js?v=1"></script>
-<script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=6"></script>
+<script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=7"></script>
 <script src="<?= BASE_URL ?>/projeto/assets/js/lancamentos.js?v=5"></script>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

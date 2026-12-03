@@ -80,7 +80,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="jogo-topo">
             <div>
                 <?php if ($anuncio['imagem_capa']): ?>
-                    <a href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $anuncio['jogo_id'] ?>">
+                    <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $anuncio['jogo_id'] ?>">
                         <img class="jogo-capa" src="<?= htmlspecialchars($anuncio['imagem_capa']) ?>" alt="">
                     </a>
                 <?php endif; ?>

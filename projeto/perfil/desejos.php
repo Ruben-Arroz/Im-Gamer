@@ -68,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
                 data-todas="<?= implode(',', array_keys(Catalogo::LOJAS)) ?>">
                 <?php foreach ($desejos as $jogo): ?>
                     <div class="cartao-jogo" data-id="<?= $jogo['id'] ?>" data-nome="<?= htmlspecialchars($jogo['nome']) ?>" data-steam="<?= $jogo['steam_app_id'] ?: '' ?>">
-                        <a href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $jogo['id'] ?>">
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $jogo['id'] ?>">
                             <?php if ($jogo['imagem_capa']): ?>
                                 <img src="<?= htmlspecialchars($jogo['imagem_capa']) ?>" alt="" loading="lazy">
                             <?php else: ?>
@@ -98,7 +98,7 @@ require_once __DIR__ . '/../includes/header.php';
 </section>
 
 <?php if ($utilizador && $desejos): ?>
-    <script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=6"></script>
+    <script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=7"></script>
     <script src="<?= BASE_URL ?>/projeto/assets/js/desejos.js?v=1"></script>
 <?php endif; ?>
 

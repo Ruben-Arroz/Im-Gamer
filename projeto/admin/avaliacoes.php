@@ -49,7 +49,7 @@ require_once __DIR__ . '/../includes/header.php';
             <li>
                 <div class="admin-dados">
                     <span>
-                        <a href="<?= BASE_URL ?>/projeto/jogos/jogo.php?id=<?= $avaliacao['jogo_id'] ?>"><?= htmlspecialchars($avaliacao['jogo']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $avaliacao['jogo_id'] ?>"><?= htmlspecialchars($avaliacao['jogo']) ?></a>
                         · <?= $avaliacao['pontuacao'] ?> de 5
                     </span>
                     <span class="texto-dim">
