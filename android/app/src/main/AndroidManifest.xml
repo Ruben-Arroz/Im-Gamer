@@ -28,9 +28,13 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".MainActivity" />
+        <activity
+            android:name=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity android:name=".AnuncioActivity" />
+
+        <activity android:name=".JogoActivity" />
     </application>
 
 </manifest>

@@ -112,6 +112,57 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="6dp" />
+
+                <!-- o discord só vem para o dono e para quem está na equipa -->
+                <TextView
+                    android:id="@+id/discord"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/pedido"
+                    style="@style/TextoDim"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/entrar"
+                    style="@style/Botao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/cancelar_pedido"
+                    style="@style/BotaoContorno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/cancelar_pedido"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/sair_equipa"
+                    style="@style/BotaoContorno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/sair_equipa"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/nota_dono"
+                    style="@style/TextoDim"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/nota_dono"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

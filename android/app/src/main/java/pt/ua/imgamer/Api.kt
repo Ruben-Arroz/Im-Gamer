@@ -53,4 +53,22 @@ object Api {
             return JSONObject().put("erro", context.getString(R.string.sem_ligacao)).put("sem_ligacao", true)
         }
     }
+
+    // promoções e preços, vai direto à cheapshark sem passar pelo site
+    // devolve o texto do json ou "" se falhar
+    fun cheapShark(caminho: String): String {
+        try {
+            val ligacao = URL("https://www.cheapshark.com/api/1.0/$caminho").openConnection() as HttpURLConnection
+            ligacao.connectTimeout = 15000
+            ligacao.readTimeout = 15000
+            // a cheapshark pede um User-Agent que diga quem faz os pedidos
+            ligacao.setRequestProperty("User-Agent", "ImGamerApp/1.0 (projeto escolar da ESAN, Universidade de Aveiro)")
+
+            val texto = ligacao.inputStream.bufferedReader().readText()
+            ligacao.disconnect()
+            return texto
+        } catch (e: Exception) {
+            return ""
+        }
+    }
 }

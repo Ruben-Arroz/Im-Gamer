@@ -4,29 +4,18 @@ import android.graphics.Color
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.widget.Button
-import android.widget.ProgressBar
-import android.widget.TextView
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import org.json.JSONObject
+import androidx.fragment.app.Fragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
-// ecrã principal com os anúncios de LFG que ainda têm vagas
+// ecrã principal com a barra de baixo (Novidades, LFG e Perfil)
 class MainActivity : AppCompatActivity() {
 
-    private var pagina = 1
-
-    private lateinit var total: TextView
-    private lateinit var erro: TextView
-    private lateinit var carregar: ProgressBar
-    private lateinit var mais: Button
-    private lateinit var adapter: AnunciosAdapter
+    private lateinit var barraBaixo: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,22 +27,16 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(findViewById<Toolbar>(R.id.barra))
         supportActionBar?.setDisplayShowTitleEnabled(false)
 
-        total = findViewById(R.id.total)
-        erro = findViewById(R.id.erro)
-        carregar = findViewById(R.id.carregar)
-        mais = findViewById(R.id.mais)
-
-        adapter = AnunciosAdapter(this)
-        val lista = findViewById<RecyclerView>(R.id.lista)
-        lista.layoutManager = LinearLayoutManager(this)
-        lista.adapter = adapter
-
-        mais.setOnClickListener {
-            pagina++
-            carregarAnuncios()
+        barraBaixo = findViewById(R.id.barra_baixo)
+        barraBaixo.setOnItemSelectedListener { item ->
+            abrirAba(item.itemId)
+            true
         }
 
-        carregarAnuncios()
+        // ao rodar o ecrã o android repõe a aba sozinho
+        if (savedInstanceState == null) {
+            abrirAba(R.id.aba_novidades)
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -64,9 +47,8 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.menu_atualizar -> {
-                pagina = 1
-                adapter.limpar()
-                carregarAnuncios()
+                // abre a mesma aba de novo e ela carrega tudo outra vez
+                abrirAba(barraBaixo.selectedItemId)
                 return true
             }
             R.id.menu_sair -> {
@@ -77,49 +59,16 @@ class MainActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
-    private fun carregarAnuncios() {
-        erro.visibility = View.GONE
-        mais.visibility = View.GONE
-        carregar.visibility = View.VISIBLE
-
-        val parametros = mapOf("pagina" to pagina.toString())
-
-        Thread {
-            val resposta = Api.pedir(this, "lfg.php", parametros)
-            runOnUiThread { mostrar(resposta) }
-        }.start()
-    }
-
-    private fun mostrar(resposta: JSONObject) {
-        carregar.visibility = View.GONE
-
-        if (semSessao(this, resposta)) {
-            return
+    private fun abrirAba(aba: Int) {
+        val fragmento: Fragment = when (aba) {
+            R.id.aba_lfg -> LfgFragment()
+            R.id.aba_perfil -> PerfilFragment()
+            else -> NovidadesFragment()
         }
 
-        if (resposta.has("erro")) {
-            erro.text = resposta.getString("erro")
-            erro.visibility = View.VISIBLE
-            return
-        }
-
-        val quantos = resposta.getInt("total")
-        total.text = if (quantos == 0) {
-            getString(R.string.sem_anuncios)
-        } else {
-            resources.getQuantityString(R.plurals.total_anuncios, quantos, quantos)
-        }
-
-        val json = resposta.getJSONArray("anuncios")
-        val anuncios = ArrayList<JSONObject>()
-        for (i in 0 until json.length()) {
-            anuncios.add(json.getJSONObject(i))
-        }
-        adapter.juntar(anuncios)
-
-        if (pagina < resposta.getInt("paginas")) {
-            mais.visibility = View.VISIBLE
-        }
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.conteudo, fragmento)
+            .commit()
     }
 
     private fun perguntarSair() {

@@ -3,22 +3,29 @@ package pt.ua.imgamer
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import org.json.JSONObject
 
-// abre quando se carrega num anúncio da lista
+// abre quando se carrega num anúncio, dá para entrar e sair da equipa
 class AnuncioActivity : AppCompatActivity() {
+
+    private var id = 0
 
     private lateinit var carregar: ProgressBar
     private lateinit var erro: TextView
     private lateinit var conteudo: LinearLayout
+    private lateinit var entrar: Button
+    private lateinit var cancelarPedido: Button
+    private lateinit var sairEquipa: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,13 +41,23 @@ class AnuncioActivity : AppCompatActivity() {
         carregar = findViewById(R.id.carregar)
         erro = findViewById(R.id.erro)
         conteudo = findViewById(R.id.conteudo)
+        entrar = findViewById(R.id.entrar)
+        cancelarPedido = findViewById(R.id.cancelar_pedido)
+        sairEquipa = findViewById(R.id.sair_equipa)
 
-        val id = intent.getIntExtra("id", 0)
+        id = intent.getIntExtra("id", 0)
 
-        Thread {
-            val resposta = Api.pedir(this, "lfg_ver.php", mapOf("id" to id.toString()))
-            runOnUiThread { mostrar(resposta) }
-        }.start()
+        entrar.setOnClickListener { fazer("entrar") }
+        cancelarPedido.setOnClickListener { fazer("cancelar_pedido") }
+        sairEquipa.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setMessage(R.string.sair_equipa_pergunta)
+                .setPositiveButton(R.string.sair) { _, _ -> fazer("sair") }
+                .setNegativeButton(R.string.cancelar, null)
+                .show()
+        }
+
+        pedir(mapOf("id" to id.toString()), false)
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -48,16 +65,43 @@ class AnuncioActivity : AppCompatActivity() {
         return true
     }
 
-    private fun mostrar(resposta: JSONObject) {
+    // entrar, sair ou cancelar o pedido, o site devolve logo o anúncio atualizado
+    private fun fazer(acao: String) {
+        pedir(mapOf("id" to id.toString(), "acao" to acao), true)
+    }
+
+    private fun pedir(parametros: Map<String, String>, post: Boolean) {
+        carregar.visibility = View.VISIBLE
+        erro.visibility = View.GONE
+        entrar.isEnabled = false
+        cancelarPedido.isEnabled = false
+        sairEquipa.isEnabled = false
+
+        Thread {
+            val resposta = Api.pedir(this, "lfg_ver.php", parametros, post)
+            runOnUiThread { mostrar(resposta, post) }
+        }.start()
+    }
+
+    private fun mostrar(resposta: JSONObject, post: Boolean) {
         carregar.visibility = View.GONE
+        entrar.isEnabled = true
+        cancelarPedido.isEnabled = true
+        sairEquipa.isEnabled = true
 
         if (semSessao(this, resposta)) {
             return
         }
 
         if (resposta.has("erro")) {
-            // se não é falta de ligação é pq o anúncio já não existe
-            erro.text = if (resposta.optBoolean("sem_ligacao")) resposta.getString("erro") else getString(R.string.anuncio_nao_existe)
+            // sem ligação mostra o erro da ligação, ao entrar ou sair foi a ação que falhou, senão o anúncio já não existe
+            erro.text = if (resposta.optBoolean("sem_ligacao")) {
+                resposta.getString("erro")
+            } else if (post) {
+                getString(R.string.acao_falhou)
+            } else {
+                getString(R.string.anuncio_nao_existe)
+            }
             erro.visibility = View.VISIBLE
             return
         }
@@ -88,5 +132,27 @@ class AnuncioActivity : AppCompatActivity() {
             nomes += participantes.getJSONObject(i).getString("nome")
         }
         findViewById<TextView>(R.id.participantes).text = if (nomes == "") getString(R.string.ninguem_na_equipa) else nomes
+
+        val discord = texto(resposta, "discord")
+        mostrarOuEsconder(findViewById(R.id.discord), if (discord != null) getString(R.string.discord, discord) else null)
+
+        mostrarBotoes(resposta)
+    }
+
+    private fun mostrarBotoes(resposta: JSONObject) {
+        // nos anúncios com aprovação o entrar faz um pedido ao dono
+        entrar.text = if (resposta.getBoolean("aprovar")) getString(R.string.pedir_entrar) else getString(R.string.entrar_equipa)
+        entrar.visibility = if (resposta.getBoolean("pode_entrar")) View.VISIBLE else View.GONE
+        sairEquipa.visibility = if (resposta.getBoolean("participo")) View.VISIBLE else View.GONE
+        findViewById<TextView>(R.id.nota_dono).visibility = if (resposta.getBoolean("sou_dono")) View.VISIBLE else View.GONE
+
+        val pedido = texto(resposta, "meu_pedido")
+        val textoPedido = when (pedido) {
+            "pendente" -> getString(R.string.pedido_pendente)
+            "recusado" -> getString(R.string.pedido_recusado)
+            else -> null
+        }
+        mostrarOuEsconder(findViewById(R.id.pedido), textoPedido)
+        cancelarPedido.visibility = if (pedido == "pendente") View.VISIBLE else View.GONE
     }
 }

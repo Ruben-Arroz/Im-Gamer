@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.view.View
+import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import org.json.JSONObject
@@ -18,7 +20,29 @@ fun ajustarAoEcra(view: View) {
     ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
         val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
         v.setPadding(barras.left, barras.top, barras.right, barras.bottom)
-        insets
+        // já ficou tratado aqui senão a barra de baixo punha a margem outra vez
+        WindowInsetsCompat.CONSUMED
+    }
+}
+
+// aba escolhida a branco e as outras só com o contorno
+fun marcarAba(aba: TextView, ativa: Boolean) {
+    if (ativa) {
+        aba.setBackgroundResource(R.drawable.aba_ativa)
+        aba.setTextColor(ContextCompat.getColor(aba.context, R.color.fundo))
+    } else {
+        aba.setBackgroundResource(R.drawable.caixa)
+        aba.setTextColor(ContextCompat.getColor(aba.context, R.color.texto))
+    }
+}
+
+// se não houver texto esconde o campo
+fun mostrarOuEsconder(campo: TextView, valor: String?) {
+    if (valor == null || valor == "") {
+        campo.visibility = View.GONE
+    } else {
+        campo.text = valor
+        campo.visibility = View.VISIBLE
     }
 }
 
@@ -72,4 +96,9 @@ fun plataformaAnuncio(context: Context, anuncio: JSONObject): String {
 fun dataAnuncio(anuncio: JSONObject): String {
     val data = LocalDate.parse(anuncio.getString("data_fim"))
     return data.format(DateTimeFormatter.ofPattern("EEE, dd/MM", Locale.getDefault()))
+}
+
+// data de lançamento, fica "20 nov. 2026" ou "20 Nov 2026"
+fun dataJogo(data: String): String {
+    return LocalDate.parse(data).format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault()))
 }

@@ -17,13 +17,22 @@
     <string name="sair">Sair</string>
     <string name="cancelar">Cancelar</string>
 
+    <!-- barra de baixo -->
+    <string name="aba_novidades">Novidades</string>
+    <string name="aba_lfg">LFG</string>
+    <string name="aba_perfil">Perfil</string>
+
     <!-- lista de anúncios -->
-    <string name="anuncios_titulo">Procura de equipa</string>
-    <string name="sem_anuncios">Não há anúncios no ar com vagas.</string>
+    <string name="aba_anuncios">Anúncios</string>
+    <string name="aba_meus">Os meus</string>
+    <string name="procurar_jogo">Procurar jogo</string>
+    <string name="procurar">Procurar</string>
+    <string name="so_vagas">Só com vagas</string>
+    <string name="sem_anuncios">Nenhum anúncio encontrado.</string>
     <plurals name="total_anuncios">
-        <item quantity="one">%d anúncio no ar com vagas</item>
-        <item quantity="many">%d anúncios no ar com vagas</item>
-        <item quantity="other">%d anúncios no ar com vagas</item>
+        <item quantity="one">%d anúncio</item>
+        <item quantity="many">%d anúncios</item>
+        <item quantity="other">%d anúncios</item>
     </plurals>
     <string name="ver_mais">Ver mais</string>
     <string name="capa_jogo">Capa do jogo</string>
@@ -38,6 +47,16 @@
     <string name="saiu_do_ar_a">Saiu do ar a %s</string>
     <string name="equipa">Equipa</string>
     <string name="ninguem_na_equipa">Ainda ninguém entrou.</string>
+    <string name="discord">Discord: %s</string>
+    <string name="entrar_equipa">Entrar na equipa</string>
+    <string name="pedir_entrar">Pedir para entrar</string>
+    <string name="cancelar_pedido">Cancelar pedido</string>
+    <string name="pedido_pendente">Pedido enviado, falta o dono aceitar.</string>
+    <string name="pedido_recusado">O dono recusou o teu pedido.</string>
+    <string name="sair_equipa">Sair da equipa</string>
+    <string name="sair_equipa_pergunta">Sair desta equipa?</string>
+    <string name="nota_dono">Este anúncio é teu. Para o fechar, prolongar ou apagar usa o site.</string>
+    <string name="acao_falhou">Não foi possível. Volta a abrir o anúncio e tenta outra vez.</string>
 
     <!-- estado do anúncio, como no site -->
     <plurals name="faltam_jogadores">
@@ -48,4 +67,52 @@
     <string name="equipa_completa">Equipa completa</string>
     <string name="fechado">Fechado</string>
     <string name="ja_saiu_do_ar">Já saiu do ar</string>
+
+    <!-- novidades -->
+    <string name="aba_promocoes">Promoções</string>
+    <string name="aba_recentes">Recentes</string>
+    <string name="aba_breve">Em breve</string>
+    <string name="aviso_promocoes">Preços em dólares, da CheapShark.</string>
+    <string name="aviso_lancamentos">Lista da loja Steam guardada a %s.</string>
+    <string name="sem_jogos">Nenhum jogo encontrado.</string>
+    <string name="sem_cheapshark">Não foi possível ligar à CheapShark. Confirma a internet.</string>
+    <string name="sem_data">Sem data</string>
+    <string name="desconto">-%d%%</string>
+    <string name="preco_promo">US$ %1$s (antes US$ %2$s)</string>
+
+    <!-- jogo -->
+    <string name="jogo">Jogo</string>
+    <string name="precos_lojas">Preços nas lojas</string>
+    <string name="sem_precos">Ainda não há preços para este jogo.</string>
+    <string name="preco">US$ %s</string>
+    <string name="preco_desconto">US$ %1$s (-%2$d%%)</string>
+
+    <!-- perfil -->
+    <string name="capa_perfil">Capa do perfil</string>
+    <string name="foto_perfil">Foto de perfil</string>
+    <string name="membro_desde">Membro desde %s</string>
+    <string name="joga_mais_em">Joga mais em %s</string>
+    <string name="jogo_favorito">Jogo favorito: %s</string>
+    <string name="resumo">Resumo</string>
+    <plurals name="caixa_jogos">
+        <item quantity="one">%d\njogo</item>
+        <item quantity="many">%d\njogos</item>
+        <item quantity="other">%d\njogos</item>
+    </plurals>
+    <string name="caixa_horas">%s\njogadas</string>
+    <plurals name="caixa_conquistas">
+        <item quantity="one">%d\nconquista</item>
+        <item quantity="many">%d\nconquistas</item>
+        <item quantity="other">%d\nconquistas</item>
+    </plurals>
+    <string name="caixa_valor">%s\nvalor estimado</string>
+    <string name="contas_ligadas">Contas ligadas</string>
+    <plurals name="jogos_conta">
+        <item quantity="one">%d jogo</item>
+        <item quantity="many">%d jogos</item>
+        <item quantity="other">%d jogos</item>
+    </plurals>
+    <string name="mais_jogados">Mais jogados</string>
+    <string name="equipas_lfg">Equipas (LFG)</string>
+    <string name="dono_estado">de %1$s · %2$s</string>
 </resources>

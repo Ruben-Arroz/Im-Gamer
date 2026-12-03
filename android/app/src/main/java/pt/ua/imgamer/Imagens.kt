@@ -12,7 +12,8 @@ object Imagens {
 
     private val guardadas = HashMap<String, Bitmap>()
 
-    fun mostrar(activity: Activity, endereco: String?, imagem: ImageView) {
+    // se a imagem falhar e houver outra tenta essa (nas promoções a da steam nem sempre existe)
+    fun mostrar(activity: Activity, endereco: String?, imagem: ImageView, outra: String? = null) {
         if (endereco == null) {
             imagem.visibility = View.GONE
             return
@@ -33,9 +34,14 @@ object Imagens {
                         guardadas[endereco] = bitmap
                         imagem.setImageBitmap(bitmap)
                     }
+                } else if (outra != null) {
+                    activity.runOnUiThread { mostrar(activity, outra, imagem) }
                 }
             } catch (e: Exception) {
-                // se falhar fica sem imagem
+                // se falhar fica sem imagem ou vai à outra
+                if (outra != null) {
+                    activity.runOnUiThread { mostrar(activity, outra, imagem) }
+                }
             }
         }.start()
     }

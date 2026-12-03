@@ -15,12 +15,21 @@
     <string name="sair">Log out</string>
     <string name="cancelar">Cancel</string>
 
+    <!-- barra de baixo -->
+    <string name="aba_novidades">News</string>
+    <string name="aba_lfg">LFG</string>
+    <string name="aba_perfil">Profile</string>
+
     <!-- lista de anúncios -->
-    <string name="anuncios_titulo">Looking for group</string>
-    <string name="sem_anuncios">There are no open posts with free spots.</string>
+    <string name="aba_anuncios">Posts</string>
+    <string name="aba_meus">Mine</string>
+    <string name="procurar_jogo">Search game</string>
+    <string name="procurar">Search</string>
+    <string name="so_vagas">Only with free spots</string>
+    <string name="sem_anuncios">No posts found.</string>
     <plurals name="total_anuncios">
-        <item quantity="one">%d open post with free spots</item>
-        <item quantity="other">%d open posts with free spots</item>
+        <item quantity="one">%d post</item>
+        <item quantity="other">%d posts</item>
     </plurals>
     <string name="ver_mais">Show more</string>
     <string name="capa_jogo">Game cover</string>
@@ -35,6 +44,16 @@
     <string name="saiu_do_ar_a">Closed on %s</string>
     <string name="equipa">Team</string>
     <string name="ninguem_na_equipa">Nobody has joined yet.</string>
+    <string name="discord">Discord: %s</string>
+    <string name="entrar_equipa">Join the team</string>
+    <string name="pedir_entrar">Ask to join</string>
+    <string name="cancelar_pedido">Cancel request</string>
+    <string name="pedido_pendente">Request sent, waiting for the owner.</string>
+    <string name="pedido_recusado">The owner declined your request.</string>
+    <string name="sair_equipa">Leave the team</string>
+    <string name="sair_equipa_pergunta">Leave this team?</string>
+    <string name="nota_dono">This post is yours. To close, extend or delete it use the website.</string>
+    <string name="acao_falhou">That did not work. Open the post again and retry.</string>
 
     <!-- estado do anúncio -->
     <plurals name="faltam_jogadores">
@@ -44,4 +63,49 @@
     <string name="equipa_completa">Team is full</string>
     <string name="fechado">Closed</string>
     <string name="ja_saiu_do_ar">No longer open</string>
+
+    <!-- novidades -->
+    <string name="aba_promocoes">Deals</string>
+    <string name="aba_recentes">New</string>
+    <string name="aba_breve">Coming soon</string>
+    <string name="aviso_promocoes">Prices in US dollars, from CheapShark.</string>
+    <string name="aviso_lancamentos">Steam store list saved on %s.</string>
+    <string name="sem_jogos">No games found.</string>
+    <string name="sem_cheapshark">Could not connect to CheapShark. Check the internet.</string>
+    <string name="sem_data">No date yet</string>
+    <string name="desconto">-%d%%</string>
+    <string name="preco_promo">US$ %1$s (was US$ %2$s)</string>
+
+    <!-- jogo -->
+    <string name="jogo">Game</string>
+    <string name="precos_lojas">Store prices</string>
+    <string name="sem_precos">No prices for this game yet.</string>
+    <string name="preco">US$ %s</string>
+    <string name="preco_desconto">US$ %1$s (-%2$d%%)</string>
+
+    <!-- perfil -->
+    <string name="capa_perfil">Profile cover</string>
+    <string name="foto_perfil">Profile picture</string>
+    <string name="membro_desde">Member since %s</string>
+    <string name="joga_mais_em">Plays mostly on %s</string>
+    <string name="jogo_favorito">Favourite game: %s</string>
+    <string name="resumo">Summary</string>
+    <plurals name="caixa_jogos">
+        <item quantity="one">%d\ngame</item>
+        <item quantity="other">%d\ngames</item>
+    </plurals>
+    <string name="caixa_horas">%s\nplayed</string>
+    <plurals name="caixa_conquistas">
+        <item quantity="one">%d\nachievement</item>
+        <item quantity="other">%d\nachievements</item>
+    </plurals>
+    <string name="caixa_valor">%s\nestimated value</string>
+    <string name="contas_ligadas">Linked accounts</string>
+    <plurals name="jogos_conta">
+        <item quantity="one">%d game</item>
+        <item quantity="other">%d games</item>
+    </plurals>
+    <string name="mais_jogados">Most played</string>
+    <string name="equipas_lfg">Teams (LFG)</string>
+    <string name="dono_estado">by %1$s · %2$s</string>
 </resources>

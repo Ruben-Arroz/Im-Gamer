@@ -7,6 +7,9 @@
         <item name="colorOnPrimary">@color/fundo</item>
         <item name="colorSecondary">@color/texto</item>
         <item name="colorAccent">@color/texto</item>
+        <!-- fundo da aba escolhida na barra de baixo -->
+        <item name="colorSecondaryContainer">@color/borda</item>
+        <item name="colorOnSecondaryContainer">@color/texto</item>
         <item name="android:textColor">@color/texto</item>
         <item name="android:textColorHint">@color/texto_dim</item>
         <item name="android:fontFamily">@font/share_tech_mono</item>
@@ -37,6 +40,16 @@
     <style name="TextoDim">
         <item name="android:textColor">@color/texto_dim</item>
         <item name="android:textSize">13sp</item>
+    </style>
+
+    <!-- abas de cima (LFG e Novidades), a escolhida fica branca no código -->
+    <style name="Aba">
+        <item name="android:background">@drawable/caixa</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:textSize">14sp</item>
     </style>
 
     <style name="Campo">

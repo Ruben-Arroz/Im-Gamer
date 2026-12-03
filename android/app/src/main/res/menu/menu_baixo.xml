@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- as abas da barra de baixo -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/aba_novidades"
+        android:icon="@drawable/ic_novidades"
+        android:title="@string/aba_novidades" />
+
+    <item
+        android:id="@+id/aba_lfg"
+        android:icon="@drawable/ic_lfg"
+        android:title="@string/aba_lfg" />
+
+    <item
+        android:id="@+id/aba_perfil"
+        android:icon="@drawable/ic_perfil"
+        android:title="@string/aba_perfil" />
+</menu>

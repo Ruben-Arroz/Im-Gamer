@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- de lado as abas, a pesquisa e o filtro ficam numa linha só para sobrar espaço para a lista -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/aba_anuncios"
+            style="@style/Aba"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/aba_anuncios" />
+
+        <TextView
+            android:id="@+id/aba_meus"
+            style="@style/Aba"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/aba_meus" />
+
+        <EditText
+            android:id="@+id/pesquisa"
+            style="@style/Campo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:hint="@string/procurar_jogo"
+            android:imeOptions="actionSearch|flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:padding="8dp" />
+
+        <Button
+            android:id="@+id/procurar"
+            style="@style/BotaoContorno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/procurar" />
+
+        <CheckBox
+            android:id="@+id/so_vagas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:checked="true"
+            android:text="@string/so_vagas" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/total"
+        style="@style/TextoDim"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="6dp" />
+
+    <TextView
+        android:id="@+id/erro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/caixa"
+        android:padding="12dp"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/carregar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/mais"
+        style="@style/BotaoContorno"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ver_mais"
+        android:visibility="gone" />
+</LinearLayout>

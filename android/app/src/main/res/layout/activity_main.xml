@@ -27,56 +27,24 @@
         android:layout_height="1dp"
         android:background="@color/borda" />
 
-    <TextView
-        style="@style/Titulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/anuncios_titulo" />
-
-    <TextView
-        android:id="@+id/total"
-        style="@style/TextoDim"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="12dp" />
-
-    <TextView
-        android:id="@+id/erro"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:background="@drawable/caixa"
-        android:padding="12dp"
-        android:visibility="gone" />
-
-    <ProgressBar
-        android:id="@+id/carregar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:visibility="gone" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/lista"
+    <!-- aqui entra o ecrã da aba escolhida -->
+    <FrameLayout
+        android:id="@+id/conteudo"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp" />
+        android:layout_weight="1" />
 
-    <Button
-        android:id="@+id/mais"
-        style="@style/BotaoContorno"
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/borda" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/barra_baixo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:text="@string/ver_mais"
-        android:visibility="gone" />
+        android:background="@color/fundo"
+        app:itemIconTint="@color/aba_baixo"
+        app:itemTextColor="@color/aba_baixo"
+        app:menu="@menu/menu_baixo" />
 </LinearLayout>

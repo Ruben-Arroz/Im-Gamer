@@ -38,6 +38,9 @@ class AnunciosAdapter(private val activity: Activity) : RecyclerView.Adapter<Anu
         cartao.noAr.text = activity.getString(R.string.no_ar_ate, dataAnuncio(anuncio))
         cartao.estado.text = estadoAnuncio(activity, anuncio)
 
+        // os que já saíram do ar ficam mais apagados como no site
+        cartao.itemView.alpha = if (anuncio.getBoolean("saiu_do_ar")) 0.55f else 1f
+
         cartao.itemView.setOnClickListener {
             val intent = Intent(activity, AnuncioActivity::class.java)
             intent.putExtra("id", anuncio.getInt("id"))
