@@ -1,14 +1,9 @@
 <?php
-// perfil para a app, sem ?u= é o próprio
+// perfil para a app, com ?u=id é outra pessoa e sem nada é o próprio
 require_once __DIR__ . '/../includes/api.php';
 
 $eu = utilizadorDaApp();
-
-if (isset($_GET['u']) && $_GET['u'] !== '') {
-    $utilizador = Utilizador::buscarPorNome($_GET['u']);
-} else {
-    $utilizador = Utilizador::buscarPorId($eu);
-}
+$utilizador = Utilizador::doUrl($eu);
 
 if (!$utilizador) {
     erro('Este utilizador não existe.');

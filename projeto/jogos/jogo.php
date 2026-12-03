@@ -318,7 +318,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php foreach ($avaliacoes as $avaliacao): ?>
                 <li>
                     <?php if ($utilizadorId): ?>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($avaliacao['nome_utilizador']) ?>"><?= htmlspecialchars($avaliacao['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $avaliacao['utilizador_id'] ?>"><?= htmlspecialchars($avaliacao['nome_utilizador']) ?></a>
                     <?php else: ?>
                         <?= htmlspecialchars($avaliacao['nome_utilizador']) ?>
                     <?php endif; ?>
@@ -336,13 +336,13 @@ require_once __DIR__ . '/../includes/header.php';
             <ul class="lista-simples lista-quem-tem">
                 <?php foreach ($quemTem as $pessoa): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($pessoa['nome_utilizador']) ?>"><?= htmlspecialchars($pessoa['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $pessoa['utilizador_id'] ?>"><?= htmlspecialchars($pessoa['nome_utilizador']) ?></a>
                         <span class="texto-dim">
                             <?= ContasLigadas::SERVICOS[$pessoa['servico']] ?>
                             <?= $pessoa['minutos_jogados'] !== null ? '· ' . formatarHoras($pessoa['minutos_jogados']) : '' ?>
                         </span>
                         <?php if ((int) $pessoa['utilizador_id'] !== $utilizadorId): ?>
-                            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/jogadores/convidar.php?u=<?= urlencode($pessoa['nome_utilizador']) ?>&amp;jogo=<?= $jogo['id'] ?>">Convidar</a>
+                            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/jogadores/convidar.php?u=<?= $pessoa['utilizador_id'] ?>&amp;jogo=<?= $jogo['id'] ?>">Convidar</a>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>

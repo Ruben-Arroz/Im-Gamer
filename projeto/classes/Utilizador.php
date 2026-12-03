@@ -26,23 +26,18 @@ class Utilizador
         return $stmt->fetch();
     }
 
-    public static function buscarPorNome(string $nome): array|false
-    {
-        $pdo = Database::ligar();
-        $stmt = $pdo->prepare(self::SELECT . ' WHERE u.nome_utilizador = :nome');
-        $stmt->execute(['nome' => $nome]);
-
-        return $stmt->fetch();
-    }
-
-    // com ?u=nome é essa pessoa, sem nada é quem está a ver (perfil, biblioteca, desejos e estatísticas)
+    // com ?u=id é essa pessoa, sem nada é quem está a ver (perfil, biblioteca, desejos e estatísticas)
     public static function doUrl(int $meuId): array|false
     {
-        $nome = filter_input(INPUT_GET, 'u', FILTER_UNSAFE_RAW);
-        if ($nome !== null) {
-            return self::buscarPorNome((string) $nome);
+        $id = filter_input(INPUT_GET, 'u', FILTER_VALIDATE_INT);
+        if ($id === null) {
+            return self::buscarPorId($meuId);
         }
-        return self::buscarPorId($meuId);
+        // se o u não for um número não há ninguém
+        if ($id === false) {
+            return false;
+        }
+        return self::buscarPorId($id);
     }
 
     // pesquisa de jogadores pelo nome, para os convites (sem o próprio utilizador)

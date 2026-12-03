@@ -90,7 +90,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <h1><?= htmlspecialchars($anuncio['jogo']) ?></h1>
                 <p class="perfil-data">
                     <?= htmlspecialchars($anuncio['plataforma'] ?? 'Qualquer plataforma') ?>
-                    · publicado por <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($anuncio['nome_utilizador']) ?>"><?= htmlspecialchars($anuncio['nome_utilizador']) ?></a>
+                    · publicado por <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $anuncio['utilizador_id'] ?>"><?= htmlspecialchars($anuncio['nome_utilizador']) ?></a>
                 </p>
 
                 <div class="numeros">
@@ -185,7 +185,7 @@ require_once __DIR__ . '/../includes/header.php';
             <ul class="lista-avaliacoes">
                 <?php foreach ($pedidos as $pedido): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($pedido['nome_utilizador']) ?>"><?= htmlspecialchars($pedido['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $pedido['utilizador_id'] ?>"><?= htmlspecialchars($pedido['nome_utilizador']) ?></a>
                         <span class="texto-dim">pediu a <?= (new DateTime($pedido['data_criacao']))->format('d/m/Y H:i') ?></span>
 
                         <?php if (!$terminado): ?>
@@ -217,12 +217,12 @@ require_once __DIR__ . '/../includes/header.php';
         <h2>Equipa</h2>
         <ul class="lista-avaliacoes">
             <li>
-                <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($anuncio['nome_utilizador']) ?>"><?= htmlspecialchars($anuncio['nome_utilizador']) ?></a>
+                <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $anuncio['utilizador_id'] ?>"><?= htmlspecialchars($anuncio['nome_utilizador']) ?></a>
                 <span class="texto-dim">criou a equipa</span>
             </li>
             <?php foreach ($participantes as $participante): ?>
                 <li>
-                    <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($participante['nome_utilizador']) ?>"><?= htmlspecialchars($participante['nome_utilizador']) ?></a>
+                    <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $participante['utilizador_id'] ?>"><?= htmlspecialchars($participante['nome_utilizador']) ?></a>
                     <span class="texto-dim">entrou a <?= (new DateTime($participante['data_entrada']))->format('d/m/Y H:i') ?></span>
 
                     <?php if ($dono && !$terminado): ?>

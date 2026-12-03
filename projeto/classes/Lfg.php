@@ -329,7 +329,7 @@ class Lfg
     public static function pedidos(int $postId): array
     {
         $pdo = Database::ligar();
-        $stmt = $pdo->prepare("SELECT pe.id, pe.mensagem, pe.data_criacao, u.nome_utilizador FROM LFG_Pedidos pe
+        $stmt = $pdo->prepare("SELECT pe.id, pe.utilizador_id, pe.mensagem, pe.data_criacao, u.nome_utilizador FROM LFG_Pedidos pe
             JOIN Utilizadores u ON u.id = pe.utilizador_id
             WHERE pe.post_id = :post AND pe.estado = 'pendente'
             ORDER BY pe.data_criacao");

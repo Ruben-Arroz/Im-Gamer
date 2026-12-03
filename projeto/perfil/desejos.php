@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/inicio.php';
 
 Auth::exigirSessao();
 
-// como no perfil, com ?u=nome mostra a lista de outra pessoa
+// como no perfil, com ?u=id mostra a lista de outra pessoa
 $utilizador = Utilizador::doUrl((int) $_SESSION['utilizador_id']);
 
 if ($utilizador) {
@@ -12,7 +12,7 @@ if ($utilizador) {
     // só o dono pode tirar jogos da lista
     if ($proprio && $_SERVER['REQUEST_METHOD'] === 'POST' && Auth::formularioValido()) {
         ListaDesejos::remover($utilizador['id'], (int) filter_input(INPUT_POST, 'jogo_id', FILTER_VALIDATE_INT));
-        irPara('perfil/desejos.php?u=' . urlencode($utilizador['nome_utilizador']));
+        irPara('perfil/desejos.php?u=' . $utilizador['id']);
     }
 
     $ordem = escolhaGet('ordem', ListaDesejos::ORDENS, 'data');
@@ -33,14 +33,14 @@ require_once __DIR__ . '/../includes/header.php';
             <div>
                 <h1>Lista de desejos</h1>
                 <p class="texto-dim">
-                    De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+                    De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
                     · <?= contarJogos(count($desejos)) ?>
                 </p>
             </div>
 
             <?php if ($desejos): ?>
                 <form method="get" class="ordem-desejos">
-                    <input type="hidden" name="u" value="<?= htmlspecialchars($utilizador['nome_utilizador']) ?>">
+                    <input type="hidden" name="u" value="<?= $utilizador['id'] ?>">
                     <select name="ordem" onchange="this.form.submit()" aria-label="Ordenar por">
                         <?php foreach (ListaDesejos::ORDENS as $chave => $opcao): ?>
                             <option value="<?= $chave ?>" <?= $ordem === $chave ? 'selected' : '' ?>><?= $opcao[0] ?></option>

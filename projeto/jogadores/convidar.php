@@ -6,15 +6,15 @@ Auth::exigirSessao();
 $utilizadorId = (int) $_SESSION['utilizador_id'];
 $erro = null;
 
-$nomeDestino = filter_input(INPUT_GET, 'u', FILTER_UNSAFE_RAW);
+$destinoId = filter_input(INPUT_GET, 'u', FILTER_VALIDATE_INT);
 $jogoGet = filter_input(INPUT_GET, 'jogo', FILTER_VALIDATE_INT);
 
 // a pesquisa agora é no procurar.php, aqui fica só o convite
-if ($nomeDestino === null) {
+if ($destinoId === null) {
     irPara('jogadores/procurar.php' . ($jogoGet ? '?jogo_id=' . (int) $jogoGet : ''));
 }
 
-$destino = Utilizador::buscarPorNome($nomeDestino);
+$destino = $destinoId ? Utilizador::buscarPorId($destinoId) : false;
 $eu = Utilizador::buscarPorId($utilizadorId);
 $jogoInicial = $jogoGet ? Jogo::buscarPorId((int) $jogoGet) : null;
 

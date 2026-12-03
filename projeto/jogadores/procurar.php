@@ -102,7 +102,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <ul class="lista-jogadores">
         <?php foreach ($resultado['jogadores'] as $jogador): ?>
-            <?php $perfil = BASE_URL . '/projeto/perfil/perfil.php?u=' . urlencode($jogador['nome_utilizador']); ?>
+            <?php $perfil = BASE_URL . '/projeto/perfil/perfil.php?u=' . $jogador['id']; ?>
             <li>
                 <a href="<?= $perfil ?>" class="jogador-foto">
                     <?php if ($jogador['foto_perfil']): ?>
@@ -132,7 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </p>
                 </div>
 
-                <a class="botao-contorno lista-acao" href="<?= BASE_URL ?>/projeto/jogadores/convidar.php?u=<?= urlencode($jogador['nome_utilizador']) ?><?= $jogoConvite ? '&amp;jogo=' . $jogoConvite['id'] : '' ?>">Convidar</a>
+                <a class="botao-contorno lista-acao" href="<?= BASE_URL ?>/projeto/jogadores/convidar.php?u=<?= $jogador['id'] ?><?= $jogoConvite ? '&amp;jogo=' . $jogoConvite['id'] : '' ?>">Convidar</a>
             </li>
         <?php endforeach; ?>
     </ul>

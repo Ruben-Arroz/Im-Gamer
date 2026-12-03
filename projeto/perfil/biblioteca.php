@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/inicio.php';
 
 Auth::exigirSessao();
 
-// tal como no perfil, com ?u=nome mostra a biblioteca de outra pessoa
+// tal como no perfil, com ?u=id mostra a biblioteca de outra pessoa
 $utilizador = Utilizador::doUrl((int) $_SESSION['utilizador_id']);
 
 const POR_PAGINA = 42;
@@ -69,7 +69,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div>
                 <h1>Biblioteca</h1>
                 <p class="texto-dim">
-                    De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+                    De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
                     · <?= $resultado['total'] ?> <?= $resultado['total'] === 1 ? 'jogo' : 'jogos' ?>
                 </p>
             </div>
@@ -79,7 +79,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="biblioteca-corpo">
             <aside id="filtros" class="filtros-biblioteca">
                 <form method="get">
-                    <input type="hidden" name="u" value="<?= htmlspecialchars($utilizador['nome_utilizador']) ?>">
+                    <input type="hidden" name="u" value="<?= $utilizador['id'] ?>">
 
                     <div class="filtro-grupo">
                         <label for="q" class="filtro-titulo">Pesquisar</label>
@@ -183,7 +183,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
 
                     <button type="submit">Aplicar filtros</button>
-                    <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>">Limpar filtros</a>
+                    <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>">Limpar filtros</a>
                 </form>
             </aside>
 

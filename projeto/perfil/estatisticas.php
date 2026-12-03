@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/inicio.php';
 
 Auth::exigirSessao();
 
-// como no perfil, com ?u=nome mostra as estatísticas de outra pessoa
+// como no perfil, com ?u=id mostra as estatísticas de outra pessoa
 $utilizador = Utilizador::doUrl((int) $_SESSION['utilizador_id']);
 
 if ($utilizador) {
@@ -67,8 +67,8 @@ require_once __DIR__ . '/../includes/header.php';
     <?php else: ?>
         <h1>Estatísticas</h1>
         <p class="perfil-data">
-            De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
-            · <a href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>">Ver biblioteca</a>
+            De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+            · <a href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>">Ver biblioteca</a>
         </p>
 
         <?php if ($resumo['jogos'] == 0): ?>

@@ -50,7 +50,7 @@ require_once __DIR__ . '/../includes/header.php';
             <li>
                 <div class="admin-dados">
                     <span>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
                         <?php if ($utilizador['is_admin']): ?>
                             <span class="etiqueta-chave">admin</span>
                         <?php endif; ?>

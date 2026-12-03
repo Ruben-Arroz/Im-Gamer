@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php foreach ($ultimos as $utilizador): ?>
             <li>
                 <div class="admin-dados">
-                    <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= urlencode($utilizador['nome_utilizador']) ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+                    <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
                     <span class="texto-dim"><?= htmlspecialchars($utilizador['email']) ?></span>
                 </div>
                 <span class="texto-dim"><?= (new DateTime($utilizador['data_criacao']))->format('d/m/Y') ?></span>
