@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // o nome também está guardado na sessão
         $_SESSION['nome_utilizador'] = $nome;
 
-        irPara('perfil/perfil.php');
+        irPara('index.php?p=perfil/perfil');
     }
 }
 
@@ -148,7 +148,7 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit">Guardar</button>
     </form>
 
-    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/perfil/perfil.php">Voltar ao perfil</a></p>
+    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil">Voltar ao perfil</a></p>
 </section>
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/pesquisa_jogo.js?v=3"></script>

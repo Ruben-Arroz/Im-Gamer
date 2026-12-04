@@ -102,7 +102,7 @@ require_once __DIR__ . '/../includes/header.php';
 
     <ul class="lista-jogadores">
         <?php foreach ($resultado['jogadores'] as $jogador): ?>
-            <?php $perfil = BASE_URL . '/projeto/perfil/perfil.php?u=' . $jogador['id']; ?>
+            <?php $perfil = BASE_URL . '/projeto/index.php?p=perfil/perfil&amp;u=' . $jogador['id']; ?>
             <li>
                 <a href="<?= $perfil ?>" class="jogador-foto">
                     <?php if ($jogador['foto_perfil']): ?>

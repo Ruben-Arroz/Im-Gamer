@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -57,7 +60,6 @@ if ($utilizador) {
 }
 
 $tituloPagina = 'Biblioteca';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="biblioteca">
@@ -69,7 +71,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div>
                 <h1>Biblioteca</h1>
                 <p class="texto-dim">
-                    De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+                    De <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
                     · <?= $resultado['total'] ?> <?= $resultado['total'] === 1 ? 'jogo' : 'jogos' ?>
                 </p>
             </div>
@@ -79,6 +81,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="biblioteca-corpo">
             <aside id="filtros" class="filtros-biblioteca">
                 <form method="get">
+                    <input type="hidden" name="p" value="perfil/biblioteca">
                     <input type="hidden" name="u" value="<?= $utilizador['id'] ?>">
 
                     <div class="filtro-grupo">
@@ -183,7 +186,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
 
                     <button type="submit">Aplicar filtros</button>
-                    <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>">Limpar filtros</a>
+                    <a class="filtro-limpar" href="<?= BASE_URL ?>/projeto/index.php?p=perfil/biblioteca&amp;u=<?= $utilizador['id'] ?>">Limpar filtros</a>
                 </form>
             </aside>
 
@@ -259,5 +262,3 @@ require_once __DIR__ . '/../includes/header.php';
 </section>
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/biblioteca.js?v=1"></script>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -30,7 +33,6 @@ if ($utilizador) {
 }
 
 $tituloPagina = 'Perfil';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="perfil">
@@ -100,8 +102,8 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="subtitulo-linha">
             <h2>Resumo</h2>
             <span class="links-linha">
-                <a href="<?= BASE_URL ?>/projeto/perfil/desejos.php?u=<?= $utilizador['id'] ?>">Lista de desejos</a>
-                <a href="<?= BASE_URL ?>/projeto/perfil/estatisticas.php?u=<?= $utilizador['id'] ?>">Ver estatísticas</a>
+                <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/desejos&amp;u=<?= $utilizador['id'] ?>">Lista de desejos</a>
+                <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/estatisticas&amp;u=<?= $utilizador['id'] ?>">Ver estatísticas</a>
             </span>
         </div>
 
@@ -133,7 +135,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php if ($maisJogados): ?>
             <div class="subtitulo-linha">
                 <p class="subtitulo">Mais jogados</p>
-                <a href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>">Ver todos</a>
+                <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/biblioteca&amp;u=<?= $utilizador['id'] ?>">Ver todos</a>
             </div>
             <div class="fila-jogos">
                 <?php foreach ($maisJogados as $jogo): ?>
@@ -264,7 +266,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php if ($jogosConta): ?>
                         <div class="subtitulo-linha">
                             <p class="subtitulo">Mais jogados</p>
-                            <a href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>&amp;servico[]=<?= $conta['servico'] ?>">Ver todos</a>
+                            <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/biblioteca&amp;u=<?= $utilizador['id'] ?>&amp;servico[]=<?= $conta['servico'] ?>">Ver todos</a>
                         </div>
                         <div class="fila-jogos">
                             <?php foreach ($jogosConta as $jogo): ?>
@@ -280,7 +282,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php if ($jogosPorData): ?>
                         <div class="subtitulo-linha">
                             <p class="subtitulo"><?= $jogosConta ? 'Outros jogos' : 'Jogos' ?></p>
-                            <a href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>&amp;servico[]=<?= $conta['servico'] ?>">Ver todos</a>
+                            <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/biblioteca&amp;u=<?= $utilizador['id'] ?>&amp;servico[]=<?= $conta['servico'] ?>">Ver todos</a>
                         </div>
                         <div class="fila-jogos">
                             <?php foreach ($jogosPorData as $jogo): ?>
@@ -331,5 +333,3 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
     <?php endif; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

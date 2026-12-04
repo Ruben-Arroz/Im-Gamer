@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -12,7 +15,7 @@ if ($utilizador) {
     // só o dono pode tirar jogos da lista
     if ($proprio && $_SERVER['REQUEST_METHOD'] === 'POST' && Auth::formularioValido()) {
         ListaDesejos::remover($utilizador['id'], (int) filter_input(INPUT_POST, 'jogo_id', FILTER_VALIDATE_INT));
-        irPara('perfil/desejos.php?u=' . $utilizador['id']);
+        irPara('index.php?p=perfil/desejos&u=' . $utilizador['id']);
     }
 
     $ordem = escolhaGet('ordem', ListaDesejos::ORDENS, 'data');
@@ -21,7 +24,6 @@ if ($utilizador) {
 }
 
 $tituloPagina = 'Lista de desejos';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="biblioteca desejos">
@@ -33,13 +35,14 @@ require_once __DIR__ . '/../includes/header.php';
             <div>
                 <h1>Lista de desejos</h1>
                 <p class="texto-dim">
-                    De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+                    De <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
                     · <?= contarJogos(count($desejos)) ?>
                 </p>
             </div>
 
             <?php if ($desejos): ?>
                 <form method="get" class="ordem-desejos">
+                    <input type="hidden" name="p" value="perfil/desejos">
                     <input type="hidden" name="u" value="<?= $utilizador['id'] ?>">
                     <select name="ordem" onchange="this.form.submit()" aria-label="Ordenar por">
                         <?php foreach (ListaDesejos::ORDENS as $chave => $opcao): ?>
@@ -101,5 +104,3 @@ require_once __DIR__ . '/../includes/header.php';
     <script src="<?= BASE_URL ?>/projeto/assets/js/cartoes.js?v=7"></script>
     <script src="<?= BASE_URL ?>/projeto/assets/js/desejos.js?v=1"></script>
 <?php endif; ?>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -320,7 +320,7 @@ $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
             <?php foreach ($avaliacoes as $avaliacao): ?>
                 <li>
                     <?php if ($utilizadorId): ?>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $avaliacao['utilizador_id'] ?>"><?= htmlspecialchars($avaliacao['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $avaliacao['utilizador_id'] ?>"><?= htmlspecialchars($avaliacao['nome_utilizador']) ?></a>
                     <?php else: ?>
                         <?= htmlspecialchars($avaliacao['nome_utilizador']) ?>
                     <?php endif; ?>
@@ -338,7 +338,7 @@ $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
             <ul class="lista-simples lista-quem-tem">
                 <?php foreach ($quemTem as $pessoa): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $pessoa['utilizador_id'] ?>"><?= htmlspecialchars($pessoa['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $pessoa['utilizador_id'] ?>"><?= htmlspecialchars($pessoa['nome_utilizador']) ?></a>
                         <span class="texto-dim">
                             <?= ContasLigadas::SERVICOS[$pessoa['servico']] ?>
                             <?= $pessoa['minutos_jogados'] !== null ? '· ' . formatarHoras($pessoa['minutos_jogados']) : '' ?>

@@ -43,7 +43,7 @@ if (Auth::autenticado()) {
             <a href="<?= BASE_URL ?>/projeto/admin/resumo.php">Admin</a>
         <?php endif; ?>
         <?php if (Auth::autenticado()): ?>
-            <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php">Perfil</a>
+            <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil">Perfil</a>
             <a href="<?= BASE_URL ?>/projeto/conta/logout.php">Sair</a>
         <?php else: ?>
             <a href="<?= BASE_URL ?>/projeto/conta/login.php">Entrar</a>

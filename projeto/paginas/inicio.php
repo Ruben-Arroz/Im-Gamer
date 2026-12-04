@@ -50,7 +50,7 @@ if (Auth::autenticado()) {
         <section class="carrossel" data-fonte="desejos" data-desejos='<?= htmlspecialchars(json_encode($desejos), ENT_QUOTES) ?>'>
             <div class="carrossel-topo">
                 <h2>Da tua lista de desejos</h2>
-                <a href="<?= BASE_URL ?>/projeto/perfil/desejos.php">Ver todos</a>
+                <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/desejos">Ver todos</a>
                 <div class="carrossel-setas">
                     <button type="button" data-direcao="-1" aria-label="Anteriores">&lsaquo;</button>
                     <button type="button" data-direcao="1" aria-label="Seguintes">&rsaquo;</button>

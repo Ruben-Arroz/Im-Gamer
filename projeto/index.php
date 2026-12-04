@@ -11,6 +11,10 @@ const PAGINAS = [
     'jogos/catalogo' => 'paginas/jogos/catalogo.php',
     'jogos/lancamentos' => 'paginas/jogos/lancamentos.php',
     'jogos/jogo' => 'paginas/jogos/jogo.php',
+    'perfil/perfil' => 'paginas/perfil/perfil.php',
+    'perfil/biblioteca' => 'paginas/perfil/biblioteca.php',
+    'perfil/desejos' => 'paginas/perfil/desejos.php',
+    'perfil/estatisticas' => 'paginas/perfil/estatisticas.php',
 ];
 
 $p = filter_input(INPUT_GET, 'p', FILTER_UNSAFE_RAW) ?? 'inicio';

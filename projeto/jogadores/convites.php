@@ -61,7 +61,7 @@ require_once __DIR__ . '/../includes/header.php';
             <ul class="lista-avaliacoes">
                 <?php foreach ($recebidos as $convite): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $convite['remetente_id'] ?>"><?= htmlspecialchars($convite['remetente']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $convite['remetente_id'] ?>"><?= htmlspecialchars($convite['remetente']) ?></a>
                         <span>convidou-te para jogar</span>
                         <?php if ($convite['jogo']): ?>
                             <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/jogo&amp;id=<?= $convite['jogo_id'] ?>"><?= htmlspecialchars($convite['jogo']) ?></a>
@@ -115,7 +115,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php foreach ($enviados as $convite): ?>
                     <li>
                         <span>Para</span>
-                        <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $convite['destinatario_id'] ?>"><?= htmlspecialchars($convite['destinatario']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $convite['destinatario_id'] ?>"><?= htmlspecialchars($convite['destinatario']) ?></a>
                         <?php if ($convite['jogo']): ?>
                             <span>· <?= htmlspecialchars($convite['jogo']) ?></span>
                         <?php endif; ?>

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -57,7 +60,6 @@ if ($utilizador) {
 }
 
 $tituloPagina = 'Estatísticas';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="perfil estatisticas">
@@ -67,8 +69,8 @@ require_once __DIR__ . '/../includes/header.php';
     <?php else: ?>
         <h1>Estatísticas</h1>
         <p class="perfil-data">
-            De <a href="<?= BASE_URL ?>/projeto/perfil/perfil.php?u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
-            · <a href="<?= BASE_URL ?>/projeto/perfil/biblioteca.php?u=<?= $utilizador['id'] ?>">Ver biblioteca</a>
+            De <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil&amp;u=<?= $utilizador['id'] ?>"><?= htmlspecialchars($utilizador['nome_utilizador']) ?></a>
+            · <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/biblioteca&amp;u=<?= $utilizador['id'] ?>">Ver biblioteca</a>
         </p>
 
         <?php if ($resumo['jogos'] == 0): ?>
@@ -286,5 +288,3 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
     <?php endif; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

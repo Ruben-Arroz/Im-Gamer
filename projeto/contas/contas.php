@@ -174,7 +174,7 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit"><?= $contaPlaystation ? 'Atualizar PlayStation' : 'Ligar PlayStation' ?></button>
     </form>
 
-    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/perfil/perfil.php">Voltar ao perfil</a></p>
+    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil">Voltar ao perfil</a></p>
 </section>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
