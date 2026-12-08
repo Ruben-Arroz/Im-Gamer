@@ -33,6 +33,9 @@ $testes = [
     'Xbox (OpenXBL)' => ['https://xbl.io/api/v2/account', ['X-Authorization: ' . OPENXBL_API_KEY, 'Accept: application/json']],
     'Loja da Microsoft' => ['https://displaycatalog.mp.microsoft.com/v7.0/products/lookup?alternateId=XboxTitleId&value=1717113201&market=PT&languages=pt-PT'],
     'GOG' => ['https://api.gog.com/products/1207658924'],
+    // a sincronização da gog usa tbm o site (perfil e estatísticas), que é outro servidor
+    'GOG (perfil)' => ['https://www.gog.com/u/Fakiiee'],
+    'GOG (estatísticas)' => ['https://www.gog.com/u/Fakiiee/games/stats?sort=title&order=asc&page=1'],
     'Taxas de câmbio' => ['https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD'],
 ];
 
