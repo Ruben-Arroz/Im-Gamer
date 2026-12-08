@@ -48,8 +48,9 @@ function atualizarConta() {
 }
 
 function terminar() {
+    // diz quais falharam pq as outras podem ter sido atualizadas ao mesmo tempo pelo tarefa.js
     if (tentadas.length > 0 && falhadas.length === tentadas.length) {
-        aviso.textContent = 'Não foi possível atualizar as contas agora, ficam os dados da última vez.';
+        aviso.textContent = 'Não foi possível atualizar ' + falhadas.join(' e ') + ' agora, ficam os dados da última vez.';
         return;
     }
 
