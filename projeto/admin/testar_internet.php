@@ -7,7 +7,7 @@ Admin::verificar();
 
 function testar(string $url, array $cabecalhos = []): array
 {
-    $curl = curl_init($url);
+    $curl = abrirCurl($url);
     curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
     curl_setopt($curl, CURLOPT_TIMEOUT, 20);

@@ -23,7 +23,7 @@ class Playstation
 
     private static function pedir(string $url, string $acesso): ?array
     {
-        $curl = curl_init($url);
+        $curl = abrirCurl($url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $acesso, 'Accept-Language: pt-PT']);
@@ -41,7 +41,7 @@ class Playstation
     // primeiro o npsso troca-se por um código (a sony responde com um redirecionamento), depois o código por um acesso
     private static function pedirAcesso(string $npsso): ?string
     {
-        $curl = curl_init('https://ca.account.sony.com/api/authz/v3/oauth/authorize?' . http_build_query([
+        $curl = abrirCurl('https://ca.account.sony.com/api/authz/v3/oauth/authorize?' . http_build_query([
             'access_type' => 'offline',
             'client_id' => self::CLIENTE_ID,
             'response_type' => 'code',
@@ -60,7 +60,7 @@ class Playstation
             return null;
         }
 
-        $curl = curl_init('https://ca.account.sony.com/api/authz/v3/oauth/token');
+        $curl = abrirCurl('https://ca.account.sony.com/api/authz/v3/oauth/token');
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_USERPWD, self::CLIENTE_ID . ':' . self::CLIENTE_SEGREDO);

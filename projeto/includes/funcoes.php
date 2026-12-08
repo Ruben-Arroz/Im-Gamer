@@ -74,3 +74,13 @@ function contarAvisos(): int
     }
     return Convites::pendentes($_SESSION['utilizador_id']) + Notificacoes::porLer($_SESSION['utilizador_id']);
 }
+
+// todos os pedidos às apis começam aqui
+// o php do servidor da UA não tem os certificados configurados e sem isto a ligação https é recusada
+// o cacert.pem é a lista da mozilla, tirada de https://curl.se/docs/caextract.html
+function abrirCurl(string $url)
+{
+    $curl = curl_init($url);
+    curl_setopt($curl, CURLOPT_CAINFO, __DIR__ . '/../config/cacert.pem');
+    return $curl;
+}

@@ -6,7 +6,7 @@ class Xbox
 {
     private static function pedir(string $caminho, ?array $corpo = null): ?array
     {
-        $curl = curl_init('https://xbl.io/api/v2/' . $caminho);
+        $curl = abrirCurl('https://xbl.io/api/v2/' . $caminho);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, [

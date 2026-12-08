@@ -33,7 +33,7 @@ class Epic
 
     private static function pedirToken(array $campos): ?array
     {
-        $curl = curl_init('https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token');
+        $curl = abrirCurl('https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token');
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_USERPWD, self::CLIENTE_ID . ':' . self::CLIENTE_SEGREDO);
@@ -46,7 +46,7 @@ class Epic
 
     private static function pedir(string $url, string $acesso): ?array
     {
-        $curl = curl_init($url);
+        $curl = abrirCurl($url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, ['Authorization: bearer ' . $acesso]);

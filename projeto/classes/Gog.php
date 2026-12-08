@@ -23,7 +23,7 @@ class Gog
     // o número do utilizador só aparece no html da página do perfil
     private static function descobrirId(string $nome): ?string
     {
-        $curl = curl_init('https://www.gog.com/u/' . rawurlencode($nome));
+        $curl = abrirCurl('https://www.gog.com/u/' . rawurlencode($nome));
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 20);

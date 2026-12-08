@@ -5,7 +5,7 @@ class Api
     // faz um pedido GET e devolve o json já convertido, ou null se correr mal
     public static function pedir(string $url): ?array
     {
-        $curl = curl_init($url);
+        $curl = abrirCurl($url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 20);
