@@ -12,7 +12,7 @@ class ContasLigadas
         'nintendo' => 'Nintendo',
     ];
 
-    // plataformas sem api, os jogos são adicionados à mão (contas/jogos_manuais.php)
+    // plataformas sem api, os jogos são adicionados à mão (página contas/jogos_manuais)
     const MANUAIS = ['nintendo', 'battlenet'];
 
     // da plataforma mais famosa para a menos famosa, usado para ordenar as contas no perfil

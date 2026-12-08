@@ -1049,7 +1049,7 @@ $botaoLocal.Add_Click({
         Start-Sleep -Milliseconds 800
     }
 
-    Start-Process 'http://localhost:8124/projeto/contas/contas.php'
+    Start-Process 'http://localhost:8124/projeto/index.php?p=contas/contas'
     Escrever '' $corTexto $false
     Escrever 'Site local aberto em http://localhost:8124 (fecha quando fechares esta janela).' $corTexto $true
     $estado.Text = 'Site local a correr.'

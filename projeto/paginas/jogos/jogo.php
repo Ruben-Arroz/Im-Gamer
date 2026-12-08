@@ -198,10 +198,10 @@ $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
                             <?php endif; ?>
                         </form>
                     <?php else: ?>
-                        <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/conta/login.php">Entrar para guardar na lista de desejos</a>
+                        <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/index.php?p=conta/login">Entrar para guardar na lista de desejos</a>
                     <?php endif; ?>
 
-                    <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/lfg/criar.php?jogo=<?= $jogo['id'] ?>">Criar anúncio de LFG</a>
+                    <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/index.php?p=lfg/criar&amp;jogo=<?= $jogo['id'] ?>">Criar anúncio de LFG</a>
 
                     <?php foreach ($lojas as $loja => $link): ?>
                         <a class="botao-contorno" href="<?= htmlspecialchars($link) ?>" target="_blank" rel="noopener">Ver na <?= $loja ?></a>
@@ -276,7 +276,7 @@ $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
             <ul class="lista-avaliacoes lista-lfg">
                 <?php foreach ($anunciosLfg as $anuncio): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/projeto/lfg/anuncio.php?id=<?= $anuncio['id'] ?>">Equipa de <?= htmlspecialchars($anuncio['nome_utilizador']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncio&amp;id=<?= $anuncio['id'] ?>">Equipa de <?= htmlspecialchars($anuncio['nome_utilizador']) ?></a>
                         <span><?= htmlspecialchars($anuncio['plataforma'] ?? 'Qualquer plataforma') ?></span>
                         <span class="texto-dim"><?= Lfg::estado($anuncio) ?></span>
                     </li>
@@ -309,7 +309,7 @@ $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
                 </div>
             </form>
         <?php else: ?>
-            <p class="texto-dim"><a href="<?= BASE_URL ?>/projeto/conta/login.php">Entra</a> para avaliar este jogo.</p>
+            <p class="texto-dim"><a href="<?= BASE_URL ?>/projeto/index.php?p=conta/login">Entra</a> para avaliar este jogo.</p>
         <?php endif; ?>
 
         <?php if (!$avaliacoes): ?>
@@ -344,7 +344,7 @@ $tituloPagina = $jogo ? $jogo['nome'] : 'Jogo';
                             <?= $pessoa['minutos_jogados'] !== null ? '· ' . formatarHoras($pessoa['minutos_jogados']) : '' ?>
                         </span>
                         <?php if ((int) $pessoa['utilizador_id'] !== $utilizadorId): ?>
-                            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/jogadores/convidar.php?u=<?= $pessoa['utilizador_id'] ?>&amp;jogo=<?= $jogo['id'] ?>">Convidar</a>
+                            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/convidar&amp;u=<?= $pessoa['utilizador_id'] ?>&amp;jogo=<?= $jogo['id'] ?>">Convidar</a>
                         <?php endif; ?>
                     </li>
                 <?php endforeach; ?>

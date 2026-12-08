@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -43,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // recarrega a página para o formulário não ser enviado outra vez ao fazer F5
     if (!$erro) {
-        irPara('contas/contas.php');
+        irPara('index.php?p=contas/contas');
     }
 }
 
@@ -62,7 +65,6 @@ foreach ($contas as $conta) {
 }
 
 $tituloPagina = 'Contas ligadas';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="formulario">
@@ -89,7 +91,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <span class="texto-dim">
                             <?php if (in_array($conta['servico'], ContasLigadas::MANUAIS)): ?>
                                 <?= $conta['num_jogos'] ?> <?= $conta['num_jogos'] == 1 ? 'jogo' : 'jogos' ?> ·
-                                <a href="<?= BASE_URL ?>/projeto/contas/jogos_manuais.php?conta=<?= $conta['id'] ?>">Gerir jogos</a>
+                                <a href="<?= BASE_URL ?>/projeto/index.php?p=contas/jogos_manuais&amp;conta=<?= $conta['id'] ?>">Gerir jogos</a>
                             <?php elseif ($conta['ultima_sincronizacao']): ?>
                                 Atualizada a <?= (new DateTime($conta['ultima_sincronizacao']))->format('d/m/Y H:i') ?>
                             <?php else: ?>
@@ -176,5 +178,3 @@ require_once __DIR__ . '/../includes/header.php';
 
     <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil">Voltar ao perfil</a></p>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

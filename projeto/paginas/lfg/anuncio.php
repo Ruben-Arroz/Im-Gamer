@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -48,12 +51,12 @@ if ($anuncio && $_SERVER['REQUEST_METHOD'] === 'POST') {
         Lfg::removerParticipante($id, $utilizadorId, (int) filter_input(INPUT_POST, 'participante_id', FILTER_VALIDATE_INT));
     } elseif ($acao === 'apagar') {
         Lfg::apagar($id, $utilizadorId);
-        irPara('lfg/anuncios.php?aba=meus');
+        irPara('index.php?p=lfg/anuncios&aba=meus');
     }
 
     // recarrega a página para o formulário não ser enviado outra vez ao fazer F5
     if (!$erro) {
-        irPara('lfg/anuncio.php?id=' . $id);
+        irPara('index.php?p=lfg/anuncio&id=' . $id);
     }
 }
 
@@ -69,13 +72,12 @@ if ($anuncio) {
 }
 
 $tituloPagina = 'Anúncio de LFG';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="jogo">
     <?php if (!$anuncio): ?>
         <h1>Anúncio de LFG</h1>
-        <p>Este anúncio não existe ou já foi apagado. <a href="<?= BASE_URL ?>/projeto/lfg/anuncios.php">Ver os anúncios</a></p>
+        <p>Este anúncio não existe ou já foi apagado. <a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncios">Ver os anúncios</a></p>
     <?php else: ?>
         <div class="jogo-topo">
             <div>
@@ -135,7 +137,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 <button type="submit" name="acao" value="reabrir" class="botao-contorno">Reabrir anúncio</button>
                             <?php endif; ?>
                         </form>
-                        <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/jogadores/procurar.php?jogo_id=<?= $anuncio['jogo_id'] ?>">Convidar jogadores</a>
+                        <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/procurar&amp;jogo_id=<?= $anuncio['jogo_id'] ?>">Convidar jogadores</a>
                         <form method="post">
                             <input type="hidden" name="token" value="<?= Auth::token() ?>">
                             <?php if ($anuncio['aprovar']): ?>
@@ -240,8 +242,6 @@ require_once __DIR__ . '/../includes/header.php';
             <p class="texto-dim">Ainda ninguém entrou.</p>
         <?php endif; ?>
 
-        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/lfg/anuncios.php">Voltar ao LFG</a></p>
+        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncios">Voltar ao LFG</a></p>
     <?php endif; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

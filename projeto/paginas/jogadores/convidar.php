@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -11,7 +14,7 @@ $jogoGet = filter_input(INPUT_GET, 'jogo', FILTER_VALIDATE_INT);
 
 // a pesquisa agora é no procurar.php, aqui fica só o convite
 if ($destinoId === null) {
-    irPara('jogadores/procurar.php' . ($jogoGet ? '?jogo_id=' . (int) $jogoGet : ''));
+    irPara('index.php?p=jogadores/procurar' . ($jogoGet ? '&jogo_id=' . (int) $jogoGet : ''));
 }
 
 $destino = $destinoId ? Utilizador::buscarPorId($destinoId) : false;
@@ -39,7 +42,7 @@ if ($destino && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $resultado = Convites::enviar($utilizadorId, (int) $destino['id'], $jogoId, $mensagem === '' ? null : $mensagem, $discord === '' ? null : $discord);
 
             if ($resultado['sucesso']) {
-                irPara('jogadores/convites.php');
+                irPara('index.php?p=jogadores/convites');
             }
             $erro = $resultado['erro'];
         }
@@ -47,19 +50,18 @@ if ($destino && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tituloPagina = 'Convidar jogadores';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="formulario">
     <?php if (!$destino): ?>
         <h1>Convidar jogadores</h1>
         <p>Este utilizador não existe.</p>
-        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/jogadores/procurar.php">Procurar outro jogador</a></p>
+        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/procurar">Procurar outro jogador</a></p>
 
     <?php elseif ((int) $destino['id'] === $utilizadorId): ?>
         <h1>Convidar jogadores</h1>
         <p>Não te podes convidar a ti próprio.</p>
-        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/jogadores/procurar.php">Procurar outro jogador</a></p>
+        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/procurar">Procurar outro jogador</a></p>
 
     <?php else: ?>
         <h1>Convidar <?= htmlspecialchars($destino['nome_utilizador']) ?></h1>
@@ -75,7 +77,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php
             $jogoTexto = $jogoInicial['nome'] ?? '';
             $jogoIdInicial = $jogoInicial['id'] ?? 0;
-            require __DIR__ . '/../includes/campo_jogo.php';
+            require __DIR__ . '/../../includes/campo_jogo.php';
             ?>
 
             <label for="mensagem">Mensagem (opcional)</label>
@@ -88,9 +90,7 @@ require_once __DIR__ . '/../includes/header.php';
             <button type="submit">Enviar convite</button>
         </form>
 
-        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/jogadores/procurar.php">Procurar outro jogador</a></p>
+        <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/procurar">Procurar outro jogador</a></p>
         <script src="<?= BASE_URL ?>/projeto/assets/js/pesquisa_jogo.js?v=3"></script>
     <?php endif; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

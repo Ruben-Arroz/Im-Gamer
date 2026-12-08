@@ -1,10 +1,11 @@
 <?php
-// abas da pasta jogadores, usadas no procurar.php e no convites.php
-// usa o $abaAtual e o $avisosConvites que vem do header.php
+// abas das páginas jogadores/procurar e jogadores/convites
+// usa o $abaAtual
+$avisosConvites = contarAvisos();
 ?>
 <nav class="abas">
-    <a href="<?= BASE_URL ?>/projeto/jogadores/procurar.php" class="<?= $abaAtual === 'procurar' ? 'ativo' : '' ?>">Procurar</a>
-    <a href="<?= BASE_URL ?>/projeto/jogadores/convites.php" class="<?= $abaAtual === 'convites' ? 'ativo' : '' ?>">
+    <a href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/procurar" class="<?= $abaAtual === 'procurar' ? 'ativo' : '' ?>">Procurar</a>
+    <a href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/convites" class="<?= $abaAtual === 'convites' ? 'ativo' : '' ?>">
         Convites
         <?php if ($avisosConvites > 0): ?>
             <span class="contador"><?= $avisosConvites ?></span>

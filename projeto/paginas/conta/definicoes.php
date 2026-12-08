@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -73,7 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tituloPagina = 'Definições';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="formulario">
@@ -147,5 +149,3 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit" class="botao-perigo">Apagar conta</button>
     </form>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

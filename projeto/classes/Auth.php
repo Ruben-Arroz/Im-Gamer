@@ -70,7 +70,7 @@ class Auth
     public static function exigirSessao(): void
     {
         if (!self::autenticado()) {
-            irPara('conta/login.php');
+            irPara('index.php?p=conta/login');
         }
     }
 

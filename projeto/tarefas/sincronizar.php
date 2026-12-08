@@ -2,7 +2,7 @@
 // atualiza tudo de uma vez, as contas steam, xbox e gog (com o inventário da steam), as taxas de câmbio e os lançamentos
 // corre no pc com o botão "Sincronizar contas" da janela de publicar, ou com php projeto/tarefas/sincronizar.php
 // normalmente não é preciso, o site atualiza-se sozinho com as visitas (api/tarefa.php e api/atualizar_contas.php)
-// a epic e a playstation atualizam-se no site, com o login de cada um (contas/contas.php)
+// a epic e a playstation atualizam-se no site, com o login de cada um (página contas/contas)
 
 if (php_sapi_name() !== 'cli') {
     exit('Este script só corre na linha de comandos.');

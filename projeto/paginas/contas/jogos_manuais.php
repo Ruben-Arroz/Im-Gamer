@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -9,7 +12,7 @@ $contaId = (int) filter_input(INPUT_GET, 'conta', FILTER_VALIDATE_INT);
 // só o dono da conta pode mexer, e só nas contas sem api (nintendo e battle.net)
 $conta = JogosManuais::conta($contaId, $utilizadorId);
 if (!$conta) {
-    irPara('contas/contas.php');
+    irPara('index.php?p=contas/contas');
 }
 
 $erro = null;
@@ -39,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$erro) {
-        irPara('contas/jogos_manuais.php?conta=' . $contaId);
+        irPara('index.php?p=contas/jogos_manuais&conta=' . $contaId);
     }
 }
 
@@ -47,7 +50,6 @@ $jogos = JogosManuais::listar($contaId);
 $nomeServico = ContasLigadas::SERVICOS[$conta['servico']];
 
 $tituloPagina = 'Jogos ' . $nomeServico;
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="formulario">
@@ -66,7 +68,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php
         $jogoTexto = '';
         $jogoIdInicial = 0;
-        require __DIR__ . '/../includes/campo_jogo.php';
+        require __DIR__ . '/../../includes/campo_jogo.php';
         ?>
 
         <label for="horas">Horas jogadas (opcional)</label>
@@ -105,9 +107,7 @@ require_once __DIR__ . '/../includes/header.php';
         <p class="texto-dim">Ainda não adicionaste nenhum jogo.</p>
     <?php endif; ?>
 
-    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/contas/contas.php">Voltar às contas</a></p>
+    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=contas/contas">Voltar às contas</a></p>
 </section>
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/pesquisa_jogo.js?v=3"></script>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

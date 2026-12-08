@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
-
-Admin::verificar();
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 $erro = null;
 $numeros = Admin::resumo();
@@ -9,11 +10,10 @@ $plataformas = Admin::contasPorPlataforma();
 $ultimos = Admin::ultimosRegistos(5);
 
 $tituloPagina = 'Administração';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="admin">
-    <?php require __DIR__ . '/../includes/abas_admin.php'; ?>
+    <?php require __DIR__ . '/../../includes/abas_admin.php'; ?>
 
     <div class="numeros">
         <div class="numero">
@@ -66,7 +66,5 @@ require_once __DIR__ . '/../includes/header.php';
             </li>
         <?php endforeach; ?>
     </ul>
-    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/admin/utilizadores.php">Ver todos os utilizadores</a></p>
+    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/admin/index.php?p=utilizadores">Ver todos os utilizadores</a></p>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

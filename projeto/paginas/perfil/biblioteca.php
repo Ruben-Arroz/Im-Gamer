@@ -195,7 +195,7 @@ $tituloPagina = 'Biblioteca';
                     <p class="texto-dim">
                         Ainda não há contas ligadas.
                         <?php if ($proprio): ?>
-                            <a href="<?= BASE_URL ?>/projeto/contas/contas.php">Ligar uma conta</a>
+                            <a href="<?= BASE_URL ?>/projeto/index.php?p=contas/contas">Ligar uma conta</a>
                         <?php endif; ?>
                     </p>
                 <?php elseif (!$resultado['jogos']): ?>

@@ -6,11 +6,7 @@ if (!isset($tituloPagina)) {
     $tituloPagina = "I'm Gamer";
 }
 
-// convites por responder e avisos por ler, é o número ao lado de Jogadores
-$avisosConvites = 0;
-if (Auth::autenticado()) {
-    $avisosConvites = Convites::pendentes($_SESSION['utilizador_id']) + Notificacoes::porLer($_SESSION['utilizador_id']);
-}
+$avisosConvites = contarAvisos();
 ?>
 <!DOCTYPE html>
 <html lang="pt-PT">
@@ -32,22 +28,22 @@ if (Auth::autenticado()) {
     <nav>
         <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/catalogo">Catálogo</a>
         <a href="<?= BASE_URL ?>/projeto/index.php?p=jogos/lancamentos">Lançamentos</a>
-        <a href="<?= BASE_URL ?>/projeto/lfg/anuncios.php">LFG</a>
-        <a href="<?= BASE_URL ?>/projeto/jogadores/procurar.php">
+        <a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncios">LFG</a>
+        <a href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/procurar">
             Jogadores
             <?php if ($avisosConvites > 0): ?>
                 <span class="contador" title="Convites e avisos por ver"><?= $avisosConvites ?></span>
             <?php endif; ?>
         </a>
         <?php if (Auth::admin()): ?>
-            <a href="<?= BASE_URL ?>/projeto/admin/resumo.php">Admin</a>
+            <a href="<?= BASE_URL ?>/projeto/admin/index.php?p=resumo">Admin</a>
         <?php endif; ?>
         <?php if (Auth::autenticado()): ?>
             <a href="<?= BASE_URL ?>/projeto/index.php?p=perfil/perfil">Perfil</a>
-            <a href="<?= BASE_URL ?>/projeto/conta/logout.php">Sair</a>
+            <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/logout">Sair</a>
         <?php else: ?>
-            <a href="<?= BASE_URL ?>/projeto/conta/login.php">Entrar</a>
-            <a href="<?= BASE_URL ?>/projeto/conta/registo.php">Registar</a>
+            <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/login">Entrar</a>
+            <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/registo">Registar</a>
         <?php endif; ?>
     </nav>
 </header>

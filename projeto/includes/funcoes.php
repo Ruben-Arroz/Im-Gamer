@@ -64,3 +64,13 @@ function urlPagina(int $numero): string
 {
     return '?' . http_build_query(array_merge($_GET, ['pagina' => $numero]));
 }
+
+// convites por responder e avisos por ler, é o número ao lado de Jogadores
+// é uma função pq o header corre depois da página e as abas dos jogadores tbm precisam dele
+function contarAvisos(): int
+{
+    if (!Auth::autenticado()) {
+        return 0;
+    }
+    return Convites::pendentes($_SESSION['utilizador_id']) + Notificacoes::porLer($_SESSION['utilizador_id']);
+}

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -76,7 +79,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tituloPagina = 'Editar perfil';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="formulario">
@@ -116,7 +118,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php
         $jogoTexto = $utilizador['jogo_favorito'] ?? '';
         $jogoIdInicial = $utilizador['jogo_favorito_id'] ?? 0;
-        require __DIR__ . '/../includes/campo_jogo.php';
+        require __DIR__ . '/../../includes/campo_jogo.php';
         ?>
 
         <label for="plataforma_id">Dispositivo preferido</label>
@@ -153,5 +155,3 @@ require_once __DIR__ . '/../includes/header.php';
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/pesquisa_jogo.js?v=3"></script>
 <script src="<?= BASE_URL ?>/projeto/assets/js/previsao_imagem.js?v=1"></script>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

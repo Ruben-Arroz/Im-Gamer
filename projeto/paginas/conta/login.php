@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 if (Auth::autenticado()) {
     irPara('index.php');
@@ -26,7 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tituloPagina = 'Entrar';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="auth-form">
@@ -47,7 +49,5 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit">Entrar</button>
     </form>
 
-    <p class="auth-switch">Ainda não tens conta? <a href="<?= BASE_URL ?>/projeto/conta/registo.php">Criar conta</a></p>
+    <p class="auth-switch">Ainda não tens conta? <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/registo">Criar conta</a></p>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

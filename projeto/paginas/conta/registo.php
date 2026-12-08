@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 if (Auth::autenticado()) {
     irPara('index.php');
@@ -37,14 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tituloPagina = 'Registo';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="auth-form">
     <h1>Criar conta</h1>
 
     <?php if ($sucesso): ?>
-        <p class="aviso aviso-sucesso">Conta criada com sucesso. <a href="<?= BASE_URL ?>/projeto/conta/login.php">Entrar</a></p>
+        <p class="aviso aviso-sucesso">Conta criada com sucesso. <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/login">Entrar</a></p>
     <?php else: ?>
         <?php if ($erro): ?>
             <p class="aviso aviso-erro"><?= htmlspecialchars($erro) ?></p>
@@ -67,8 +69,6 @@ require_once __DIR__ . '/../includes/header.php';
             <button type="submit">Criar conta</button>
         </form>
 
-        <p class="auth-switch">Já tens conta? <a href="<?= BASE_URL ?>/projeto/conta/login.php">Entrar</a></p>
+        <p class="auth-switch">Já tens conta? <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/login">Entrar</a></p>
     <?php endif; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

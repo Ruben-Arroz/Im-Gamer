@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
-
-Admin::verificar();
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 $erro = null;
 $texto = mb_substr(trim(filter_input(INPUT_GET, 'q', FILTER_UNSAFE_RAW) ?? ''), 0, 100);
@@ -27,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$erro) {
         $_SESSION['aviso_admin'] = $aviso;
-        irPara('admin/jogos.php?' . http_build_query($_GET));
+        irPara('admin/index.php?' . http_build_query($_GET));
     }
 }
 
@@ -37,19 +38,19 @@ $totalPaginas = max(1, (int) ceil($resultado['total'] / Admin::POR_PAGINA));
 $origens = ['rawg_id' => 'RAWG', 'steam_app_id' => 'Steam', 'xbox_id' => 'Xbox', 'gog_id' => 'GOG', 'epic_id' => 'Epic'];
 
 $tituloPagina = 'Administração';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="admin">
-    <?php require __DIR__ . '/../includes/abas_admin.php'; ?>
+    <?php require __DIR__ . '/../../includes/abas_admin.php'; ?>
 
     <form method="get" class="filtros-lfg">
+        <input type="hidden" name="p" value="jogos">
         <div class="pesquisa-lfg">
             <input type="search" name="q" value="<?= htmlspecialchars($texto) ?>" placeholder="Nome ou id do jogo" aria-label="Procurar jogo">
             <button type="submit">Procurar</button>
         </div>
         <?php if ($texto !== ''): ?>
-            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/admin/jogos.php">Limpar</a>
+            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/admin/index.php?p=jogos">Limpar</a>
         <?php endif; ?>
     </form>
 
@@ -108,7 +109,5 @@ require_once __DIR__ . '/../includes/header.php';
         <p class="texto-dim">Nenhum jogo encontrado.</p>
     <?php endif; ?>
 
-    <?php require __DIR__ . '/../includes/paginacao.php'; ?>
+    <?php require __DIR__ . '/../../includes/paginacao.php'; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

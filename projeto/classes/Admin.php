@@ -5,11 +5,11 @@ class Admin
     const POR_PAGINA = 30;
 
     const ABAS = [
-        'resumo.php' => 'Resumo',
-        'utilizadores.php' => 'Utilizadores',
-        'lfg.php' => 'Anúncios LFG',
-        'avaliacoes.php' => 'Avaliações',
-        'jogos.php' => 'Jogos',
+        'resumo' => 'Resumo',
+        'utilizadores' => 'Utilizadores',
+        'lfg' => 'Anúncios LFG',
+        'avaliacoes' => 'Avaliações',
+        'jogos' => 'Jogos',
     ];
 
     // ids que passam para o jogo que fica ao juntar dois jogos

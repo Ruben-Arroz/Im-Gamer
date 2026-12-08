@@ -72,19 +72,19 @@ $tituloPagina = 'Perfil';
 
             <?php if ($proprio): ?>
                 <nav class="perfil-acoes">
-                    <a href="<?= BASE_URL ?>/projeto/conta/editar_perfil.php" title="Editar perfil">
+                    <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/editar_perfil" title="Editar perfil">
                         <img src="<?= BASE_URL ?>/projeto/assets/img/icones/editar.svg" alt="Editar perfil">
                     </a>
-                    <a href="<?= BASE_URL ?>/projeto/contas/contas.php" title="Contas ligadas">
+                    <a href="<?= BASE_URL ?>/projeto/index.php?p=contas/contas" title="Contas ligadas">
                         <img src="<?= BASE_URL ?>/projeto/assets/img/icones/contas.svg" alt="Contas ligadas">
                     </a>
-                    <a href="<?= BASE_URL ?>/projeto/conta/definicoes.php" title="Definições">
+                    <a href="<?= BASE_URL ?>/projeto/index.php?p=conta/definicoes" title="Definições">
                         <img src="<?= BASE_URL ?>/projeto/assets/img/icones/definicoes.svg" alt="Definições">
                     </a>
                 </nav>
             <?php else: ?>
                 <div class="perfil-acoes">
-                    <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/jogadores/convidar.php?u=<?= $utilizador['id'] ?>">Convidar para jogar</a>
+                    <a class="botao-contorno" href="<?= BASE_URL ?>/projeto/index.php?p=jogadores/convidar&amp;u=<?= $utilizador['id'] ?>">Convidar para jogar</a>
                 </div>
             <?php endif; ?>
         </div>
@@ -152,13 +152,13 @@ $tituloPagina = 'Perfil';
             <div class="subtitulo-linha">
                 <p class="subtitulo">Equipas (LFG)</p>
                 <?php if ($proprio): ?>
-                    <a href="<?= BASE_URL ?>/projeto/lfg/anuncios.php?aba=meus">Ver todos</a>
+                    <a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncios&amp;aba=meus">Ver todos</a>
                 <?php endif; ?>
             </div>
             <ul class="lista-avaliacoes lista-lfg">
                 <?php foreach ($anunciosLfg as $anuncio): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/projeto/lfg/anuncio.php?id=<?= $anuncio['id'] ?>"><?= htmlspecialchars($anuncio['jogo']) ?></a>
+                        <a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncio&amp;id=<?= $anuncio['id'] ?>"><?= htmlspecialchars($anuncio['jogo']) ?></a>
                         <span>de <?= htmlspecialchars($anuncio['nome_utilizador']) ?></span>
                         <span class="texto-dim"><?= Lfg::estado($anuncio) ?></span>
                     </li>
@@ -170,7 +170,7 @@ $tituloPagina = 'Perfil';
             <p class="texto-dim">
                 Nenhuma conta ligada.
                 <?php if ($proprio): ?>
-                    <a href="<?= BASE_URL ?>/projeto/contas/contas.php">Ligar uma conta</a>
+                    <a href="<?= BASE_URL ?>/projeto/index.php?p=contas/contas">Ligar uma conta</a>
                 <?php endif; ?>
             </p>
         <?php endif; ?>
@@ -216,7 +216,7 @@ $tituloPagina = 'Perfil';
                     <?php endif; ?>
 
                     <?php if ($manual && $proprio): ?>
-                        <a class="conta-link" href="<?= BASE_URL ?>/projeto/contas/jogos_manuais.php?conta=<?= $conta['id'] ?>">Gerir jogos</a>
+                        <a class="conta-link" href="<?= BASE_URL ?>/projeto/index.php?p=contas/jogos_manuais&amp;conta=<?= $conta['id'] ?>">Gerir jogos</a>
                     <?php endif; ?>
                 </div>
 

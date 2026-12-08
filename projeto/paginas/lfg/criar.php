@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -53,12 +56,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !Auth::formularioValido()) {
 
     if (!$erro) {
         $id = Lfg::criar($utilizadorId, $jogoId, $plataformaId ?: null, $descricao, $vagas, $dataFim, $discord === '' ? null : $discord, $aprovar);
-        irPara('lfg/anuncio.php?id=' . $id);
+        irPara('index.php?p=lfg/anuncio&id=' . $id);
     }
 }
 
 $tituloPagina = 'Criar anúncio';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="formulario">
@@ -75,7 +77,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php
         $jogoTexto = $jogoInicial['nome'] ?? '';
         $jogoIdInicial = $jogoInicial['id'] ?? 0;
-        require __DIR__ . '/../includes/campo_jogo.php';
+        require __DIR__ . '/../../includes/campo_jogo.php';
         ?>
 
         <label for="plataforma_id">Plataforma</label>
@@ -111,9 +113,7 @@ require_once __DIR__ . '/../includes/header.php';
         <button type="submit">Publicar anúncio</button>
     </form>
 
-    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/lfg/anuncios.php">Voltar ao LFG</a></p>
+    <p class="auth-switch"><a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncios">Voltar ao LFG</a></p>
 </section>
 
 <script src="<?= BASE_URL ?>/projeto/assets/js/pesquisa_jogo.js?v=3"></script>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

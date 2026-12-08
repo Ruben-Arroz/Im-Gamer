@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -27,18 +30,18 @@ $resultado = Lfg::pesquisar($abaAtual, $filtros, $utilizadorId, $pagina, POR_PAG
 $totalPaginas = max(1, (int) ceil($resultado['total'] / POR_PAGINA));
 
 $tituloPagina = 'LFG';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="lfg pagina-larga">
     <div class="lfg-topo">
         <h1>LFG</h1>
-        <a class="botao-principal" href="<?= BASE_URL ?>/projeto/lfg/criar.php">Criar anúncio</a>
+        <a class="botao-principal" href="<?= BASE_URL ?>/projeto/index.php?p=lfg/criar">Criar anúncio</a>
     </div>
 
-    <?php require __DIR__ . '/../includes/abas_lfg.php'; ?>
+    <?php require __DIR__ . '/../../includes/abas_lfg.php'; ?>
 
     <form method="get" class="filtros-lfg">
+        <input type="hidden" name="p" value="lfg/anuncios">
         <input type="hidden" name="aba" value="<?= $abaAtual ?>">
         <input type="hidden" name="filtrado" value="1">
 
@@ -70,7 +73,7 @@ require_once __DIR__ . '/../includes/header.php';
         <label class="opcao"><input type="checkbox" name="vagas" onchange="this.form.submit()" <?= $filtros['vagas'] ? 'checked' : '' ?>> Só com vagas</label>
 
         <?php if ($comFiltros): ?>
-            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/lfg/anuncios.php?aba=<?= $abaAtual ?>">Limpar filtros</a>
+            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncios&amp;aba=<?= $abaAtual ?>">Limpar filtros</a>
         <?php endif; ?>
     </form>
 
@@ -85,7 +88,7 @@ require_once __DIR__ . '/../includes/header.php';
             <?php elseif ($abaAtual === 'meus'): ?>
                 Ainda não criaste nem entraste em nenhum anúncio.
             <?php else: ?>
-                Não há anúncios para já. <a href="<?= BASE_URL ?>/projeto/lfg/criar.php">Cria o primeiro</a>.
+                Não há anúncios para já. <a href="<?= BASE_URL ?>/projeto/index.php?p=lfg/criar">Cria o primeiro</a>.
             <?php endif; ?>
         </p>
     <?php endif; ?>
@@ -93,7 +96,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="grelha-jogos">
         <?php foreach ($resultado['anuncios'] as $anuncio): ?>
             <?php $estado = Lfg::estado($anuncio); ?>
-            <a class="cartao-jogo <?= Lfg::expirado($anuncio) ? 'cartao-passado' : '' ?>" href="<?= BASE_URL ?>/projeto/lfg/anuncio.php?id=<?= $anuncio['id'] ?>">
+            <a class="cartao-jogo <?= Lfg::expirado($anuncio) ? 'cartao-passado' : '' ?>" href="<?= BASE_URL ?>/projeto/index.php?p=lfg/anuncio&amp;id=<?= $anuncio['id'] ?>">
                 <?php if ($anuncio['imagem_capa']): ?>
                     <img src="<?= htmlspecialchars($anuncio['imagem_capa']) ?>" alt="" loading="lazy">
                 <?php else: ?>
@@ -110,7 +113,5 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endforeach; ?>
     </div>
 
-    <?php require __DIR__ . '/../includes/paginacao.php'; ?>
+    <?php require __DIR__ . '/../../includes/paginacao.php'; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

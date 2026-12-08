@@ -15,6 +15,19 @@ const PAGINAS = [
     'perfil/biblioteca' => 'paginas/perfil/biblioteca.php',
     'perfil/desejos' => 'paginas/perfil/desejos.php',
     'perfil/estatisticas' => 'paginas/perfil/estatisticas.php',
+    'conta/login' => 'paginas/conta/login.php',
+    'conta/registo' => 'paginas/conta/registo.php',
+    'conta/logout' => 'paginas/conta/logout.php',
+    'conta/definicoes' => 'paginas/conta/definicoes.php',
+    'conta/editar_perfil' => 'paginas/conta/editar_perfil.php',
+    'contas/contas' => 'paginas/contas/contas.php',
+    'contas/jogos_manuais' => 'paginas/contas/jogos_manuais.php',
+    'lfg/anuncios' => 'paginas/lfg/anuncios.php',
+    'lfg/criar' => 'paginas/lfg/criar.php',
+    'lfg/anuncio' => 'paginas/lfg/anuncio.php',
+    'jogadores/procurar' => 'paginas/jogadores/procurar.php',
+    'jogadores/convidar' => 'paginas/jogadores/convidar.php',
+    'jogadores/convites' => 'paginas/jogadores/convites.php',
 ];
 
 $p = filter_input(INPUT_GET, 'p', FILTER_UNSAFE_RAW) ?? 'inicio';

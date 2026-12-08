@@ -1,7 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
-
-Admin::verificar();
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 $erro = null;
 $texto = mb_substr(trim(filter_input(INPUT_GET, 'q', FILTER_UNSAFE_RAW) ?? ''), 0, 100);
@@ -17,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$erro) {
         $_SESSION['aviso_admin'] = 'Avaliação apagada. O autor foi avisado.';
-        irPara('admin/avaliacoes.php?' . http_build_query($_GET));
+        irPara('admin/index.php?' . http_build_query($_GET));
     }
 }
 
@@ -25,20 +26,20 @@ $resultado = Admin::avaliacoes($texto, $soComentario, $pagina);
 $totalPaginas = max(1, (int) ceil($resultado['total'] / Admin::POR_PAGINA));
 
 $tituloPagina = 'Administração';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="admin">
-    <?php require __DIR__ . '/../includes/abas_admin.php'; ?>
+    <?php require __DIR__ . '/../../includes/abas_admin.php'; ?>
 
     <form method="get" class="filtros-lfg">
+        <input type="hidden" name="p" value="avaliacoes">
         <div class="pesquisa-lfg">
             <input type="search" name="q" value="<?= htmlspecialchars($texto) ?>" placeholder="Jogo, utilizador ou comentário" aria-label="Procurar avaliação">
             <button type="submit">Procurar</button>
         </div>
         <label class="opcao"><input type="checkbox" name="comentario" onchange="this.form.submit()" <?= $soComentario ? 'checked' : '' ?>> Só com comentário</label>
         <?php if ($texto !== '' || $soComentario): ?>
-            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/admin/avaliacoes.php">Limpar</a>
+            <a class="link-discreto" href="<?= BASE_URL ?>/projeto/admin/index.php?p=avaliacoes">Limpar</a>
         <?php endif; ?>
     </form>
 
@@ -74,7 +75,5 @@ require_once __DIR__ . '/../includes/header.php';
         <p class="texto-dim">Nenhuma avaliação encontrada.</p>
     <?php endif; ?>
 
-    <?php require __DIR__ . '/../includes/paginacao.php'; ?>
+    <?php require __DIR__ . '/../../includes/paginacao.php'; ?>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,8 @@
 <?php
-require_once __DIR__ . '/../includes/inicio.php';
+// esta página só abre pelo index.php
+if (!defined('PELO_INDEX')) {
+    exit;
+}
 
 Auth::exigirSessao();
 
@@ -19,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$erro) {
-        irPara('jogadores/convites.php');
+        irPara('index.php?p=jogadores/convites');
     }
 }
 
@@ -38,7 +41,6 @@ const ESTADOS_CONVITE = [
 
 $abaAtual = 'convites';
 $tituloPagina = 'Convites';
-require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="lfg pagina-larga">
@@ -46,7 +48,7 @@ require_once __DIR__ . '/../includes/header.php';
         <h1>Jogadores</h1>
     </div>
 
-    <?php require __DIR__ . '/../includes/abas_jogadores.php'; ?>
+    <?php require __DIR__ . '/../../includes/abas_jogadores.php'; ?>
 
     <?php if ($erro): ?>
         <p class="aviso aviso-erro"><?= htmlspecialchars($erro) ?></p>
@@ -135,5 +137,3 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </div>
 </section>
-
-<?php require_once __DIR__ . '/../includes/footer.php'; ?>
