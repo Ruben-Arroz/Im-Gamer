@@ -1,12 +1,13 @@
 <?php
 
 // a xbox não tem api pública, usa-se o openxbl (xbl.io), que não é oficial
+// usa-se o api.xbl.io pq é esse que está na whitelist da UA, o xbl.io é cortado no servidor
 // as imagens, os detalhes e os preços vêm do catálogo da loja da microsoft
 class Xbox
 {
     private static function pedir(string $caminho, ?array $corpo = null): ?array
     {
-        $curl = abrirCurl('https://xbl.io/api/v2/' . $caminho);
+        $curl = abrirCurl('https://api.xbl.io/v2/' . $caminho);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, [
