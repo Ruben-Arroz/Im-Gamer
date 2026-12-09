@@ -31,6 +31,8 @@ $testes = [
     'RAWG' => ['https://api.rawg.io/api/games?page_size=1&key=' . RAWG_API_KEY],
     'CheapShark' => ['https://www.cheapshark.com/api/1.0/deals?pageSize=1'],
     'Xbox (OpenXBL)' => ['https://xbl.io/api/v2/account', ['X-Authorization: ' . OPENXBL_API_KEY, 'Accept: application/json']],
+    // o que está na whitelist da UA é o api.xbl.io, por isso testa-se tbm esse
+    'Xbox (api.xbl.io)' => ['https://api.xbl.io/api/v2/account', ['X-Authorization: ' . OPENXBL_API_KEY, 'Accept: application/json']],
     'Loja da Microsoft' => ['https://displaycatalog.mp.microsoft.com/v7.0/products/lookup?alternateId=XboxTitleId&value=1717113201&market=PT&languages=pt-PT'],
     'GOG' => ['https://api.gog.com/products/1207658924'],
     // a sincronização da gog usa tbm o site (perfil e estatísticas), que é outro servidor
