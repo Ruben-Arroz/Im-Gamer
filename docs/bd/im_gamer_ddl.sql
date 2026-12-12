@@ -295,3 +295,8 @@ CREATE TABLE `Capturas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- plataformas usadas no LFG e na plataforma preferida (os géneros são criados sozinhos quando os jogos são guardados)
+INSERT INTO `Plataformas` (`nome`) VALUES
+('PC'), ('PlayStation 5'), ('PlayStation 4'), ('Xbox Series S/X'), ('Xbox One'),
+('Nintendo Switch'), ('macOS'), ('Linux'), ('iOS'), ('Android');

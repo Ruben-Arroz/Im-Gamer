@@ -69,7 +69,7 @@ $tituloPagina = 'Contas ligadas';
 
 <section class="formulario">
     <h1>Contas ligadas</h1>
-    <p class="texto-dim">Liga as tuas contas das plataformas de jogos para juntar tudo no teu perfil. Por agora só as contas Steam, Xbox, GOG, Epic e PlayStation são atualizadas, e ainda não é automático. Na Nintendo e na Battle.net os jogos são adicionados à mão depois de ligares a conta.</p>
+    <p class="texto-dim">Liga as tuas contas das plataformas de jogos para juntar tudo no teu perfil. As contas Steam, Xbox e GOG atualizam-se sozinhas de tempos a tempos. A Epic e a PlayStation atualizam-se quando voltas a fazer o login delas aqui em baixo. Na Nintendo e na Battle.net os jogos são adicionados à mão depois de ligares a conta.</p>
 
     <?php if ($erro): ?>
         <p class="aviso aviso-erro"><?= htmlspecialchars($erro) ?></p>
