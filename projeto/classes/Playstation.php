@@ -28,7 +28,7 @@ class Playstation
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, ['Authorization: Bearer ' . $acesso, 'Accept-Language: pt-PT']);
 
-        $resposta = curl_exec($curl);
+        $resposta = correrCurl($curl);
         $codigo = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
         if ($resposta === false || $codigo !== 200) {
@@ -53,7 +53,7 @@ class Playstation
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, ['Cookie: npsso=' . $npsso]);
-        $resposta = curl_exec($curl);
+        $resposta = correrCurl($curl);
 
         // o código vem no endereço do redirecionamento
         if ($resposta === false || !preg_match('/[?&]code=([A-Za-z0-9._-]+)/', $resposta, $partes)) {
@@ -70,7 +70,7 @@ class Playstation
             'grant_type' => 'authorization_code',
             'token_format' => 'jwt',
         ]));
-        $resposta = json_decode((string) curl_exec($curl), true);
+        $resposta = json_decode((string) correrCurl($curl), true);
 
         return $resposta['access_token'] ?? null;
     }

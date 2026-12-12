@@ -28,7 +28,7 @@ class Gog
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($curl, CURLOPT_TIMEOUT, 20);
         curl_setopt($curl, CURLOPT_USERAGENT, 'ImGamer/1.0 (projeto escolar ESAN UA)');
-        $html = curl_exec($curl);
+        $html = correrCurl($curl);
 
         if ($html && preg_match('/"userId":"(\d+)"/', $html, $partes)) {
             return $partes[1];

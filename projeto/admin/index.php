@@ -13,6 +13,7 @@ const PAGINAS = [
     'lfg' => 'paginas/lfg.php',
     'avaliacoes' => 'paginas/avaliacoes.php',
     'jogos' => 'paginas/jogos.php',
+    'registos' => 'paginas/registos.php',
 ];
 
 $p = filter_input(INPUT_GET, 'p', FILTER_UNSAFE_RAW) ?? 'resumo';

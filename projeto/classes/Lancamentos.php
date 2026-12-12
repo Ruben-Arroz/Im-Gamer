@@ -56,6 +56,13 @@ class Lancamentos
             $resultado[$tipo] = count($ids);
         }
 
+        // se uma das listas falhou ou veio vazia fica a antiga, por isso conta como erro
+        if (in_array(null, $resultado, true) || in_array(0, $resultado, true)) {
+            Registos::registar('tarefa', 'Lançamentos', 'Os lançamentos não atualizaram todos, ficou a lista antiga onde falhou.');
+        } else {
+            Registos::registar('tarefa', 'Lançamentos', 'Lançamentos atualizados com ' . $resultado['recentes'] . ' recentes e ' . $resultado['breve'] . ' em breve.', true);
+        }
+
         return $resultado;
     }
 

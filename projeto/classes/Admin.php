@@ -10,6 +10,7 @@ class Admin
         'lfg' => 'Anúncios LFG',
         'avaliacoes' => 'Avaliações',
         'jogos' => 'Jogos',
+        'registos' => 'Registos',
     ];
 
     // ids que passam para o jogo que fica ao juntar dois jogos

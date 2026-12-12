@@ -39,7 +39,7 @@ class Epic
         curl_setopt($curl, CURLOPT_USERPWD, self::CLIENTE_ID . ':' . self::CLIENTE_SEGREDO);
         curl_setopt($curl, CURLOPT_POSTFIELDS, http_build_query($campos + ['token_type' => 'eg1']));
 
-        $resposta = curl_exec($curl);
+        $resposta = correrCurl($curl);
 
         return $resposta ? json_decode($resposta, true) : null;
     }
@@ -51,7 +51,7 @@ class Epic
         curl_setopt($curl, CURLOPT_TIMEOUT, 30);
         curl_setopt($curl, CURLOPT_HTTPHEADER, ['Authorization: bearer ' . $acesso]);
 
-        $resposta = curl_exec($curl);
+        $resposta = correrCurl($curl);
         $codigo = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
         if ($resposta === false || $codigo !== 200) {

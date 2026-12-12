@@ -13,6 +13,7 @@ class Moeda
         $dados = Api::pedir('https://api.frankfurter.dev/v1/latest?base=EUR&symbols=' . $outras);
 
         if (!isset($dados['rates'])) {
+            Registos::registar('tarefa', 'Taxas de câmbio', 'As taxas de câmbio não atualizaram.');
             return false;
         }
 
@@ -24,6 +25,7 @@ class Moeda
             $stmt->execute(['moeda' => $moeda, 'taxa' => $taxa, 'taxa2' => $taxa]);
         }
 
+        Registos::registar('tarefa', 'Taxas de câmbio', 'Taxas de câmbio atualizadas.', true);
         return true;
     }
 

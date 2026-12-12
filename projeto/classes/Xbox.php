@@ -23,7 +23,7 @@ class Xbox
             curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($corpo));
         }
 
-        $resposta = curl_exec($curl);
+        $resposta = correrCurl($curl);
         $codigo = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
         if ($resposta === false || $codigo !== 200) {

@@ -12,7 +12,7 @@ class Api
         // algumas apis recusam pedidos sem user agent
         curl_setopt($curl, CURLOPT_USERAGENT, 'ImGamer/1.0 (projeto escolar ESAN UA)');
 
-        $resposta = curl_exec($curl);
+        $resposta = correrCurl($curl);
         $codigo = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
         if ($resposta === false || $codigo !== 200) {

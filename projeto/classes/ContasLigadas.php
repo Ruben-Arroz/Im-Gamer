@@ -169,6 +169,14 @@ class ContasLigadas
             $resultado = ['sucesso' => false, 'erro' => 'Não foi possível falar com a ' . self::SERVICOS[$conta['servico']] . '.'];
         }
 
+        // assim no admin vê-se que contas atualizaram e quais estão a falhar
+        $nome = $conta['nome_publico'] ?: $conta['identificador'];
+        if ($resultado['sucesso']) {
+            Registos::registar('conta', self::SERVICOS[$conta['servico']], 'A conta ' . $nome . ' atualizou sozinha.', true);
+        } else {
+            Registos::registar('conta', self::SERVICOS[$conta['servico']], 'A conta ' . $nome . ' não atualizou. ' . ($resultado['erro'] ?? ''));
+        }
+
         $resultado['servico'] = $conta['servico'];
         return $resultado;
     }

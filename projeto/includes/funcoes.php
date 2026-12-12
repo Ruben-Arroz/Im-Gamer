@@ -84,3 +84,19 @@ function abrirCurl(string $url)
     curl_setopt($curl, CURLOPT_CAINFO, __DIR__ . '/../config/cacert.pem');
     return $curl;
 }
+
+// faz o pedido e se correr mal fica nos registos do admin
+// guarda só o servidor e não o endereço todo pq alguns levam as chaves das apis
+function correrCurl($curl)
+{
+    $resposta = curl_exec($curl);
+    $codigo = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+    if ($resposta === false || $codigo >= 400) {
+        $servidor = parse_url(curl_getinfo($curl, CURLINFO_EFFECTIVE_URL), PHP_URL_HOST) ?: 'desconhecido';
+        $mensagem = $resposta === false ? curl_error($curl) : 'Respondeu com o código ' . $codigo;
+        Registos::registar('api', $servidor, $mensagem);
+    }
+
+    return $resposta;
+}
