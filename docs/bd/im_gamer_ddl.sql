@@ -294,6 +294,18 @@ CREATE TABLE `Capturas` (
   CONSTRAINT `fk_capturas_jogo` FOREIGN KEY (`jogo_id`) REFERENCES `Jogos` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+CREATE TABLE `Registos` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `tipo` enum('api','conta','tarefa') NOT NULL,
+  `sucesso` tinyint(1) NOT NULL DEFAULT 0,
+  `origem` varchar(100) NOT NULL,
+  `mensagem` varchar(255) NOT NULL,
+  `vezes` int(11) NOT NULL DEFAULT 1,
+  `data` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `data` (`data`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- plataformas usadas no LFG e na plataforma preferida (os géneros são criados sozinhos quando os jogos são guardados)
