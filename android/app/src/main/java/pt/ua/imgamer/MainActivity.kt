@@ -12,7 +12,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-// ecrã principal com a barra de baixo (Novidades, LFG e Perfil)
+// ecrã principal com a barra de baixo (Novidades, LFG, Convites e Perfil)
 class MainActivity : AppCompatActivity() {
 
     private lateinit var barraBaixo: BottomNavigationView
@@ -62,6 +62,7 @@ class MainActivity : AppCompatActivity() {
     private fun abrirAba(aba: Int) {
         val fragmento: Fragment = when (aba) {
             R.id.aba_lfg -> LfgFragment()
+            R.id.aba_convites -> ConvitesFragment()
             R.id.aba_perfil -> PerfilFragment()
             else -> NovidadesFragment()
         }

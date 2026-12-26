@@ -108,4 +108,23 @@
     <string name="mais_jogados">Most played</string>
     <string name="equipas_lfg">Teams (LFG)</string>
     <string name="dono_estado">by %1$s · %2$s</string>
+    <!-- convites -->
+    <string name="aba_convites">Invites</string>
+    <string name="recebidos">Received</string>
+    <string name="avisos">Notices</string>
+    <string name="enviados">Sent</string>
+    <string name="sem_recebidos">You have not received any invites yet.</string>
+    <string name="sem_avisos">No notices.</string>
+    <string name="sem_enviados">You have not sent any invites yet. To invite someone, use the website.</string>
+    <string name="aceitar">Accept</string>
+    <string name="recusar">Decline</string>
+    <string name="para_jogar">To play</string>
+    <string name="para_jogar_jogo">To play %s</string>
+    <string name="convite_para">To %s</string>
+    <string name="convite_para_jogo">To %1$s · %2$s</string>
+    <string name="estado_data">%1$s · %2$s</string>
+    <string name="estado_pendente">Waiting for a reply</string>
+    <string name="estado_aceite">Accepted</string>
+    <string name="estado_recusado">Declined</string>
+    <string name="aviso_novo">New · %s</string>
 </resources>

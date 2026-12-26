@@ -5,14 +5,14 @@ require_once __DIR__ . '/../includes/api.php';
 $eu = utilizadorDaApp();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $acao = $_POST['acao'] ?? '';
+    $acao = filter_input(INPUT_POST, 'acao', FILTER_UNSAFE_RAW) ?? '';
 
     if ($acao !== 'aceitar' && $acao !== 'recusar') {
         erro('Ação desconhecida.');
     }
 
     $nomeEu = Utilizador::buscarPorId($eu)['nome_utilizador'];
-    Convites::responder((int) ($_POST['convite_id'] ?? 0), $eu, $nomeEu, $acao === 'aceitar');
+    Convites::responder((int) filter_input(INPUT_POST, 'convite_id', FILTER_VALIDATE_INT), $eu, $nomeEu, $acao === 'aceitar');
 }
 
 $estados = ['pendente' => 'À espera de resposta', 'aceite' => 'Aceite', 'recusado' => 'Recusado'];
@@ -27,6 +27,8 @@ foreach (Convites::recebidos($eu) as $convite) {
         'mensagem' => $convite['mensagem'],
         'discord' => $convite['discord'],
         'pendente' => $convite['estado'] === 'pendente',
+        // a app usa o codigo para escrever o estado na língua do telemóvel
+        'codigo' => $convite['estado'],
         'estado' => $estados[$convite['estado']],
         'data' => (new DateTime($convite['data_criacao']))->format('d/m/Y H:i'),
     ];
@@ -38,6 +40,7 @@ foreach (Convites::enviados($eu) as $convite) {
         'id' => (int) $convite['id'],
         'para' => $convite['destinatario'],
         'jogo' => $convite['jogo'],
+        'codigo' => $convite['estado'],
         'estado' => $estados[$convite['estado']],
         'data' => (new DateTime($convite['data_criacao']))->format('d/m/Y H:i'),
     ];

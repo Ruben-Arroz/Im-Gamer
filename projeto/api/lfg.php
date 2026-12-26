@@ -6,15 +6,15 @@ const POR_PAGINA = 20;
 
 $eu = utilizadorDaApp();
 
-$aba = isset(Lfg::ABAS[$_GET['aba'] ?? '']) ? $_GET['aba'] : 'proximos';
+$aba = escolhaGet('aba', Lfg::ABAS, 'proximos');
 $filtros = [
-    'jogo' => mb_substr(trim($_GET['jogo'] ?? ''), 0, 100),
+    'jogo' => mb_substr(trim(filter_input(INPUT_GET, 'jogo', FILTER_UNSAFE_RAW) ?? ''), 0, 100),
     'plataforma' => 0,
     'ordem' => 'recentes',
     // como no site, o "só com vagas" está ligado por defeito
-    'vagas' => ($_GET['vagas'] ?? '1') !== '0',
+    'vagas' => (filter_input(INPUT_GET, 'vagas', FILTER_UNSAFE_RAW) ?? '1') !== '0',
 ];
-$pagina = max(1, (int) ($_GET['pagina'] ?? 1));
+$pagina = max(1, (int) filter_input(INPUT_GET, 'pagina', FILTER_VALIDATE_INT));
 
 $resultado = Lfg::pesquisar($aba, $filtros, $eu, $pagina, POR_PAGINA);
 

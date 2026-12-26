@@ -13,6 +13,11 @@
         android:title="@string/aba_lfg" />
 
     <item
+        android:id="@+id/aba_convites"
+        android:icon="@drawable/ic_convites"
+        android:title="@string/aba_convites" />
+
+    <item
         android:id="@+id/aba_perfil"
         android:icon="@drawable/ic_perfil"
         android:title="@string/aba_perfil" />

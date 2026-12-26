@@ -4,8 +4,8 @@ require_once __DIR__ . '/../includes/api.php';
 
 soPost();
 
-$email = trim($_POST['email'] ?? '');
-$password = $_POST['password'] ?? '';
+$email = trim(filter_input(INPUT_POST, 'email', FILTER_UNSAFE_RAW) ?? '');
+$password = filter_input(INPUT_POST, 'password', FILTER_UNSAFE_RAW) ?? '';
 
 if ($email === '' || $password === '') {
     erro('Preenche o email e a password.');

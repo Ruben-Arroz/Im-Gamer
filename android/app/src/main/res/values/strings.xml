@@ -115,4 +115,23 @@
     <string name="mais_jogados">Mais jogados</string>
     <string name="equipas_lfg">Equipas (LFG)</string>
     <string name="dono_estado">de %1$s · %2$s</string>
+    <!-- convites -->
+    <string name="aba_convites">Convites</string>
+    <string name="recebidos">Recebidos</string>
+    <string name="avisos">Avisos</string>
+    <string name="enviados">Enviados</string>
+    <string name="sem_recebidos">Ainda não recebeste convites.</string>
+    <string name="sem_avisos">Sem avisos.</string>
+    <string name="sem_enviados">Ainda não enviaste convites. Para convidar alguém usa o site.</string>
+    <string name="aceitar">Aceitar</string>
+    <string name="recusar">Recusar</string>
+    <string name="para_jogar">Para jogar</string>
+    <string name="para_jogar_jogo">Para jogar %s</string>
+    <string name="convite_para">Para %s</string>
+    <string name="convite_para_jogo">Para %1$s · %2$s</string>
+    <string name="estado_data">%1$s · %2$s</string>
+    <string name="estado_pendente">À espera de resposta</string>
+    <string name="estado_aceite">Aceite</string>
+    <string name="estado_recusado">Recusado</string>
+    <string name="aviso_novo">Novo · %s</string>
 </resources>

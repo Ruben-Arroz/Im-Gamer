@@ -4,7 +4,8 @@ require_once __DIR__ . '/../includes/api.php';
 
 $eu = utilizadorDaApp();
 $nomeEu = Utilizador::buscarPorId($eu)['nome_utilizador'];
-$id = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
+// o id vem no endereço quando a app abre o anúncio e no formulário quando entra ou sai
+$id = (int) (filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT));
 
 $anuncio = Lfg::buscar($id);
 if (!$anuncio) {
@@ -12,11 +13,11 @@ if (!$anuncio) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $acao = $_POST['acao'] ?? '';
+    $acao = filter_input(INPUT_POST, 'acao', FILTER_UNSAFE_RAW) ?? '';
 
     // nos anúncios com aprovação o entrar da app faz um pedido ao dono
     if ($acao === 'entrar' && $anuncio['aprovar']) {
-        $mensagem = mb_substr(trim($_POST['mensagem'] ?? ''), 0, 255);
+        $mensagem = mb_substr(trim(filter_input(INPUT_POST, 'mensagem', FILTER_UNSAFE_RAW) ?? ''), 0, 255);
         $resultado = Lfg::pedir($id, $eu, $nomeEu, $mensagem === '' ? null : $mensagem);
         if (!$resultado['sucesso']) {
             erro($resultado['erro']);
