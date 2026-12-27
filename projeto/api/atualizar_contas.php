@@ -16,7 +16,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::autenticado() || !Auth::form
     responder(['erro' => 'Sem permissão.']);
 }
 
+// é o dono do perfil que se está a ver, que pode não ser quem tem a sessão
+// por isso só se confirma que existe
 $utilizadorId = (int) filter_input(INPUT_POST, 'utilizador', FILTER_VALIDATE_INT);
+if (!Utilizador::buscarPorId($utilizadorId)) {
+    responder(['erro' => 'Este utilizador não existe.']);
+}
 
 // plataformas que o perfil já tentou nesta visita, só ficam as que existem na lista
 $saltar = [];

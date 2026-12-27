@@ -3,7 +3,7 @@
 // os campos têm os mesmos nomes da rawg, assim o js usa os mesmos cartões
 require_once __DIR__ . '/../includes/api.php';
 
-$tipo = ($_GET['tipo'] ?? '') === 'breve' ? 'breve' : 'recentes';
+$tipo = filter_input(INPUT_GET, 'tipo', FILTER_UNSAFE_RAW) === 'breve' ? 'breve' : 'recentes';
 
 $jogos = [];
 $atualizado = null;

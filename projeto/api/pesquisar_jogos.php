@@ -2,7 +2,7 @@
 // jogos já guardados no site, para as sugestões dos formulários quando a rawg não responde
 require_once __DIR__ . '/../includes/api.php';
 
-$texto = mb_substr(trim($_GET['q'] ?? ''), 0, 100);
+$texto = mb_substr(trim(filter_input(INPUT_GET, 'q', FILTER_UNSAFE_RAW) ?? ''), 0, 100);
 
 if (mb_strlen($texto) < 2) {
     responder(['jogos' => []]);

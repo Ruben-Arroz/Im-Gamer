@@ -12,20 +12,20 @@ function responder(array $resposta): void
 }
 
 // não pede sessão porque a página do jogo também abre a quem não entrou
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::tokenValido($_POST['token'] ?? '')) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::formularioValido()) {
     responder(['erro' => 'Sem permissão.']);
 }
 
 function texto(string $campo, int $maximo): ?string
 {
-    $valor = trim($_POST[$campo] ?? '');
+    $valor = trim(filter_input(INPUT_POST, $campo, FILTER_UNSAFE_RAW) ?? '');
     return $valor === '' ? null : mb_substr($valor, 0, $maximo);
 }
 
 // jogos que a rawg não tem, ficam só com o que a cheapshark dá
-if (($_POST['fonte'] ?? '') === 'cheapshark') {
+if (filter_input(INPUT_POST, 'fonte', FILTER_UNSAFE_RAW) === 'cheapshark') {
     $nome = texto('nome', 255);
-    $steam = (int) ($_POST['steam'] ?? 0);
+    $steam = (int) filter_input(INPUT_POST, 'steam', FILTER_VALIDATE_INT);
 
     if (!$nome) {
         responder(['erro' => 'Dados do jogo inválidos.']);
@@ -41,7 +41,7 @@ if (($_POST['fonte'] ?? '') === 'cheapshark') {
     responder(['id' => $id]);
 }
 
-$rawgId = (int) ($_POST['rawg_id'] ?? 0);
+$rawgId = (int) filter_input(INPUT_POST, 'rawg_id', FILTER_VALIDATE_INT);
 $nome = texto('nome', 255);
 $slug = texto('slug', 255);
 
@@ -60,30 +60,30 @@ if ($lancamento && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $lancamento)) {
     $lancamento = null;
 }
 
-$metacritic = (int) ($_POST['metacritic'] ?? 0);
+$metacritic = (int) filter_input(INPUT_POST, 'metacritic', FILTER_VALIDATE_INT);
 
 $generos = [];
-foreach (array_slice((array) ($_POST['generos'] ?? []), 0, 10) as $genero) {
+foreach (array_slice(filter_input(INPUT_POST, 'generos', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY) ?: [], 0, 10) as $genero) {
     if (is_string($genero) && trim($genero) !== '') {
         $generos[] = mb_substr(trim($genero), 0, 50);
     }
 }
 
-$plataformas = array_filter(array_slice((array) ($_POST['plataformas'] ?? []), 0, 20), 'is_string');
+$plataformas = array_filter(array_slice(filter_input(INPUT_POST, 'plataformas', FILTER_UNSAFE_RAW, FILTER_REQUIRE_ARRAY) ?: [], 0, 20), 'is_string');
 
 $dados = [
     'rawg_id' => $rawgId,
     'slug' => $slug,
-    'steam' => (int) ($_POST['steam'] ?? 0) ?: null,
+    'steam' => (int) filter_input(INPUT_POST, 'steam', FILTER_VALIDATE_INT) ?: null,
     'imagem' => $imagem,
     'lancamento' => $lancamento,
     'descricao' => texto('descricao', 5000),
     'metacritic' => $metacritic >= 1 && $metacritic <= 100 ? $metacritic : null,
     'produtora' => texto('produtora', 255),
     'editora' => texto('editora', 255),
-    'um_jogador' => !empty($_POST['um_jogador']) ? 1 : 0,
-    'multijogador' => !empty($_POST['multijogador']) ? 1 : 0,
-    'cooperativo' => !empty($_POST['cooperativo']) ? 1 : 0,
+    'um_jogador' => filter_input(INPUT_POST, 'um_jogador', FILTER_UNSAFE_RAW) ? 1 : 0,
+    'multijogador' => filter_input(INPUT_POST, 'multijogador', FILTER_UNSAFE_RAW) ? 1 : 0,
+    'cooperativo' => filter_input(INPUT_POST, 'cooperativo', FILTER_UNSAFE_RAW) ? 1 : 0,
     'generos' => $generos,
     'plataformas' => $plataformas,
 ];

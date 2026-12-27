@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../includes/api.php';
 
 $eu = utilizadorDaApp();
-$jogo = Jogo::buscarPorId((int) ($_GET['id'] ?? 0));
+$jogo = Jogo::buscarPorId((int) filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT));
 
 if (!$jogo) {
     erro('Este jogo não existe.');
