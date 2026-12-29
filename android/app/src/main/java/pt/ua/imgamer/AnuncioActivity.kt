@@ -1,7 +1,9 @@
 package pt.ua.imgamer
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
 import android.widget.ImageView
@@ -13,6 +15,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import org.json.JSONArray
 import org.json.JSONObject
 
 // abre quando se carrega num anúncio, dá para entrar e sair da equipa
@@ -123,20 +126,33 @@ class AnuncioActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.estado).text = estadoAnuncio(this, resposta)
         findViewById<TextView>(R.id.descricao).text = resposta.getString("descricao")
 
-        val participantes = resposta.getJSONArray("participantes")
-        var nomes = ""
-        for (i in 0 until participantes.length()) {
-            if (nomes != "") {
-                nomes += "\n"
-            }
-            nomes += participantes.getJSONObject(i).getString("nome")
-        }
-        findViewById<TextView>(R.id.participantes).text = if (nomes == "") getString(R.string.ninguem_na_equipa) else nomes
+        mostrarEquipa(resposta.getJSONArray("participantes"))
 
         val discord = texto(resposta, "discord")
         mostrarOuEsconder(findViewById(R.id.discord), if (discord != null) getString(R.string.discord, discord) else null)
 
         mostrarBotoes(resposta)
+    }
+
+    // ao carregar num jogador abre o perfil dele
+    private fun mostrarEquipa(participantes: JSONArray) {
+        val lista = findViewById<LinearLayout>(R.id.participantes)
+        lista.removeAllViews()
+
+        for (i in 0 until participantes.length()) {
+            val jogador = participantes.getJSONObject(i)
+            val linha = LayoutInflater.from(this).inflate(R.layout.item_linha, lista, false)
+            linha.findViewById<TextView>(R.id.titulo).text = jogador.getString("nome")
+            linha.findViewById<TextView>(R.id.detalhe).text = getString(R.string.ver_perfil)
+            linha.setOnClickListener {
+                val intent = Intent(this, PerfilActivity::class.java)
+                intent.putExtra("id", jogador.getInt("id"))
+                startActivity(intent)
+            }
+            lista.addView(linha)
+        }
+
+        findViewById<TextView>(R.id.sem_equipa).visibility = if (participantes.length() == 0) View.VISIBLE else View.GONE
     }
 
     private fun mostrarBotoes(resposta: JSONObject) {

@@ -107,11 +107,18 @@
                     android:layout_height="wrap_content"
                     android:text="@string/equipa" />
 
-                <TextView
+                <LinearLayout
                     android:id="@+id/participantes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/sem_equipa"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:lineSpacingExtra="6dp" />
+                    android:text="@string/ninguem_na_equipa"
+                    android:visibility="gone" />
 
                 <!-- o discord só vem para o dono e para quem está na equipa -->
                 <TextView

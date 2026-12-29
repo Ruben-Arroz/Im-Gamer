@@ -12,7 +12,7 @@ import androidx.fragment.app.Fragment
 import org.json.JSONArray
 import org.json.JSONObject
 
-// aba Perfil, só o meu e só para ver
+// aba Perfil, só para ver. tbm é usado no perfil dos outros jogadores (PerfilActivity)
 class PerfilFragment : Fragment(R.layout.fragment_perfil) {
 
     private lateinit var carregar: ProgressBar
@@ -25,10 +25,12 @@ class PerfilFragment : Fragment(R.layout.fragment_perfil) {
         conteudo = view.findViewById(R.id.conteudo)
 
         val contexto = requireContext().applicationContext
+        val id = arguments?.getInt("id") ?: 0
+        val parametros = if (id > 0) mapOf("u" to id.toString()) else mapOf()
 
         Thread {
             // sem ?u= o site devolve o perfil de quem tem o token
-            val resposta = Api.pedir(contexto, "perfil.php")
+            val resposta = Api.pedir(contexto, "perfil.php", parametros)
             activity?.runOnUiThread {
                 if (isAdded) {
                     mostrar(resposta)
@@ -79,7 +81,7 @@ class PerfilFragment : Fragment(R.layout.fragment_perfil) {
         view.findViewById<TextView>(R.id.num_jogos).text = resources.getQuantityString(R.plurals.caixa_jogos, jogos, jogos)
         view.findViewById<TextView>(R.id.num_horas).text = getString(R.string.caixa_horas, resposta.getString("horas"))
         view.findViewById<TextView>(R.id.num_conquistas).text = resources.getQuantityString(R.plurals.caixa_conquistas, conquistas, conquistas)
-        // no próprio perfil o valor vem sempre
+        // os outros jogadores podem esconder o valor
         view.findViewById<TextView>(R.id.num_valor).text = getString(R.string.caixa_valor, texto(resposta, "valor") ?: "-")
 
         mostrarContas(resposta.getJSONArray("contas"))

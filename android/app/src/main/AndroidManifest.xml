@@ -35,6 +35,8 @@
         <activity android:name=".AnuncioActivity" />
 
         <activity android:name=".JogoActivity" />
+
+        <activity android:name=".PerfilActivity" />
     </application>
 
 </manifest>

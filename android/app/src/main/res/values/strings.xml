@@ -134,4 +134,5 @@
     <string name="estado_aceite">Aceite</string>
     <string name="estado_recusado">Recusado</string>
     <string name="aviso_novo">Novo · %s</string>
+    <string name="ver_perfil">Ver perfil</string>
 </resources>
