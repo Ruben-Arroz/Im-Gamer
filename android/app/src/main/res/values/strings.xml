@@ -135,4 +135,10 @@
     <string name="estado_recusado">Recusado</string>
     <string name="aviso_novo">Novo · %s</string>
     <string name="ver_perfil">Ver perfil</string>
+
+    <!-- pesquisa -->
+    <string name="aba_pesquisa">Pesquisa</string>
+    <string name="jogador_ou_jogo">Jogador ou jogo</string>
+    <string name="ver_precos">Ver preços</string>
+    <string name="nada_encontrado">Nada encontrado.</string>
 </resources>

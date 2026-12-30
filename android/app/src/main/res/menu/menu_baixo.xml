@@ -18,6 +18,11 @@
         android:title="@string/aba_convites" />
 
     <item
+        android:id="@+id/aba_pesquisa"
+        android:icon="@drawable/ic_pesquisa"
+        android:title="@string/aba_pesquisa" />
+
+    <item
         android:id="@+id/aba_perfil"
         android:icon="@drawable/ic_perfil"
         android:title="@string/aba_perfil" />

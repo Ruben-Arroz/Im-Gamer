@@ -11,6 +11,7 @@ if (mb_strlen($texto) < 2) {
 $jogadores = [];
 foreach (Utilizador::pesquisar($texto, $eu, 10) as $jogador) {
     $jogadores[] = [
+        'id' => (int) $jogador['id'],
         'nome' => $jogador['nome_utilizador'],
         'foto' => enderecoUpload($jogador['foto_perfil']),
     ];

@@ -128,4 +128,10 @@
     <string name="estado_recusado">Declined</string>
     <string name="aviso_novo">New · %s</string>
     <string name="ver_perfil">View profile</string>
+
+    <!-- pesquisa -->
+    <string name="aba_pesquisa">Search</string>
+    <string name="jogador_ou_jogo">Player or game</string>
+    <string name="ver_precos">View prices</string>
+    <string name="nada_encontrado">Nothing found.</string>
 </resources>
